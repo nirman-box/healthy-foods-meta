@@ -1,0 +1,54 @@
+{
+  "manifest_schema": 2,
+  "org": "nirman-box",
+  "code_host": "github",
+  "meta_repo": "healthy-foods-meta",
+  "branches": {
+    "integration": "develop",
+    "feature": "feature/{id}",
+    "release": "main"
+  },
+  "board": {
+    "name": "healthy-foods Board"
+  },
+  "repos": {
+    "healthy-foods-meta": {
+      "role": "meta",
+      "stack": "meta-pm",
+      "status": "live",
+      "required_checks": {},
+      "check_apps": {}
+    },
+    "healthy-foods-design": {
+      "role": "solution-design",
+      "stack": "solution-design",
+      "status": "live",
+      "required_checks": {},
+      "check_apps": {}
+    },
+    "healthy-foods": {
+      "role": "frontend",
+      "stack": "nextjs-frontend",
+      "status": "live",
+      "required_checks": {
+        "integration": [
+          "ci"
+        ],
+        "feature": [
+          "ci"
+        ],
+        "release": [
+          "ci"
+        ]
+      },
+      "check_apps": {}
+    },
+    "healthy-foods-api": {
+      "role": "service",
+      "stack": "python-backend",
+      "status": "live",
+      "required_checks": {},
+      "check_apps": {}
+    }
+  }
+}
