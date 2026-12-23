@@ -1,0 +1,27 @@
+# healthy-foods delivery choices (prayog docs/delivery-file.md).
+apiVersion: prayog/v1
+kind: Delivery
+
+deciders:
+  intent-decider: hf-pm
+  design-decider: hf-pe
+  release-decider: hf-pe
+  housekeeping-decider: hf-pe
+
+programme_code: HF
+ux_lane: true
+autonomy:
+  authorize:
+    "*": human
+
+repos:
+  healthy-foods-meta: {code: META}
+  healthy-foods-design: {code: DSN}
+  healthy-foods: {code: WEB}
+  healthy-foods-api: {code: API}
+
+stacks:
+  python-backend:
+    skills: [test-driven-development]
+  nextjs-frontend:
+    skills: [test-driven-development]

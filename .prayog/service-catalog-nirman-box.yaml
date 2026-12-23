@@ -1,0 +1,23 @@
+# healthy-foods delivery knowledge (prayog docs/delivery-file.md).
+apiVersion: prayog/v1
+kind: ServiceCatalog
+services:
+  healthy-foods-meta:
+    owner: hf-pm
+    type: meta
+    description: Control plane for the healthy-foods programme
+  healthy-foods-design:
+    owner: hf-pe
+    type: solution-design
+    description: Design lanes for healthy-foods — impact, solution, plan, and UX
+  healthy-foods:
+    owner: hf-frontend
+    type: frontend
+    description: Healthy foods web app
+    consumesApis: [healthy-foods-api]
+    dependsOn: [healthy-foods-api]
+  healthy-foods-api:
+    owner: hf-backend
+    type: service
+    description: Healthy foods API — catalog, nutrition, and recommendations
+    providesApis: [healthy-foods-api]
