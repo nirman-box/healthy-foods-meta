@@ -16,11 +16,11 @@ model: grok-4.7
 
 # Readiness — INIT-HF-001
 
-Stage `candidate-1`, round 2. Candidate 1 was revised after round 1 and lint of the candidate is PASS. Round 1 history is kept. Q4 closed kill assumption ASM-03 refuted. Q5 chose no replacement. The revised candidate leaves ASM-03 open and records that the owner withdrew those closes; the question log still holds Q4 refute and Q5 no replacement. Candidate 1 is handover no. Next step: revise candidate 1.
+Stage `candidate-1`, round 3. Candidate 1 was revised after round 2. Lint of the candidate now fails `answer-unfolded` for readiness Q15, Q16, Q17, and Q18. Rounds 1 and 2 history is kept. Q4 closed kill assumption ASM-03 refuted. Q5 chose no replacement. Q15 settled OPQ-01: admin presets meals. Q16 is the owner's answer on OPQ-02. Q17 settled OPQ-03 as A. Q18 brought in admin meal create and remove, and meal-plan transfer confirmation on removal. Candidate 1 is handover no. Next step: revise candidate 1.
 
 ## impact
 
-A subscriber starts a repeating plan, books, pays, pauses or skips, sets a diet profile, sets a drop-off, and cancels before the cancel timeline. Kitchen staff mark a booked meal ready or cancelled. A delivery person delivers a ready meal. Admin tracks every order. Payment goes through Razorpay. Round 1 brought in sign-in, drop-off, meal identity, and sharing the meal lifecycle with the subscriber. The revise folded those answers into candidate 1. The kill line Q4 refuted is still open on the candidate.
+A subscriber starts a repeating plan, books, pays, pauses or skips, sets a diet profile, sets a drop-off, and cancels before the cancel timeline. Kitchen staff mark a booked meal ready or cancelled. A delivery person delivers a ready meal. Admin tracks every order. Payment goes through Razorpay. Round 1 brought in sign-in, drop-off, meal identity, and sharing the meal lifecycle with the subscriber. Round 3 settled who names the meal, sign-in email retention, and brought in admin meal create and remove. The kill line Q4 refuted is still open on the candidate. Q5 still chose no replacement.
 
 ## grounding
 
@@ -32,26 +32,16 @@ Catalogue seams only, never as-built:
 
 ## questions
 
-Round 1 asked Q1–Q14. No new question this round: Q4 already closed ASM-03, and Q5 already chose no replacement. Settled answers are not asked again.
+Round 1 asked Q1–Q14. Round 2 asked none. Round 3 asked Q15–Q18. Settled answers were not asked again. ASM-03 was not re-asked: Q4 already closed it refuted.
 
-Q1 sign-in brought in: subscriber email signup now, social login and mobile later; kitchen and delivery login after admin adds them; first logged-in user is admin.
-Q2 drop-off brought in: subscriber sets address and location pin, maps navigation, delivery person sees the same.
-Q3 meal identity brought in: kitchen sees the meal and the slot.
-Q4 ASM-03 closed refuted.
-Q5 no replacement this round.
-Q6 payment details stay in the application; gateway provider manages payment; admin tracks payments and subscriptions tagged to users. Razorpay is the gateway.
-Q7 diet profile kept while the plan exists, seen by subscriber and kitchen, basis meal preparation.
-Q8 meal booking records are not deleted; dashboard slices metrics for admin.
-Q9 input handling as answered.
-Q10 wait 60 seconds; payment gateway 5 minutes.
-Q11 message defaults, MSG-11 names the wait bounds.
-Q12 ASM-01 confirmed.
-Q13 cancel timeline is admin configuration, default 24 hours.
-Q14 share the meal lifecycle to the subscriber.
+Q15 OPQ-01: meals are preset by admin; admin creates meals in the admin portal; new meals are added and existing ones can be removed; on removal the meal plan needs transfer confirmation to a new meal plan by admin.
+Q16 OPQ-02: the owner said this is an engineering decision for the design phase, not a product call.
+Q17 OPQ-03: A — keep sign-in email on the account while the account exists; that actor and admin see it; basis sign-in.
+Q18 R18: C — bring in admin meal create and remove, and meal-plan transfer confirmation on removal.
 
 ## eval
 
-Blind score of revised candidate 1. Lint of the candidate: PASS. Round 2 re-judges ids the revise touched and what Q1–Q14 decide. Rows whose text nobody touched keep last round's verdict.
+Blind score of candidate 1 after the round 2 revise. Lint of the candidate: FAIL `answer-unfolded` for Q15, Q16, Q17, and Q18. Round 3 re-judges ids the revise touched and what Q15–Q18 decide. Rows whose text nobody touched keep last round's verdict.
 
 ### Pass 1 — delivery bar
 
@@ -64,39 +54,39 @@ Blind score of revised candidate 1. Lint of the candidate: PASS. Round 2 re-judg
 | R5 | PASS | REQ-17 The change is refused and they see MSG-10. REQ-34 A subscriber signs up with email and signs in. |
 | R6 | PASS | CTR-01 Provider Razorpay, Consumer healthy-foods. CTR-02 Provider healthy-foods-api, Consumer healthy-foods. |
 | R7 | PASS | Security specified; Migration N/A — no live product data to move; Rollback N/A — first release of this item. |
-| R7a | FAIL | REQ-34 A subscriber signs up with email and signs in. Email is not in untrusted_input. Diet, payment, drop-off, and marks have handling. |
-| R7b | FAIL | REQ-34 sign-up with email; REQ-41 Admin sees payments and subscriptions tagged to users. Email and subscriptions are not declared data flows. |
+| R7a | PASS | Sign-in email handling: reject empty or malformed email. Sign-in password handling: never shown. Q16 answered OPQ-02. |
+| R7b | PASS | Sign-in email kept on the account while the account exists; seen by that actor and admin; basis sign-in. Q17 answered A. Subscriptions tagged to users kept; seen by admin. |
 | R8 | FAIL | Open assumption: ASM-03: undelivered booked meals stay at or below 30% in the 8 weeks from first release — kill, evidence none. Q4 closed ASM-03 refuted. |
-| R9 | FAIL | None. Readiness round 1 closed every open question. REQ-34 sign-in and REQ-38 kitchen sees the meal and the slot leave spec to guess failed sign-in and who names the meal. |
+| R9 | PASS | OPQ-01 Who names the meal on a booked slot? OPQ-02 How are sign-in email and password made safe? OPQ-03 Where is sign-in email kept. Q15, Q16, and Q17 answered them. |
 | R10 | PASS | Nutrition catalog and recommendations, because the job is receiving booked meals, not browsing foods. |
-| R11 | FAIL | REQ-37 The delivery person sees that same address and pin, and can use maps navigation. |
-| R12 | PASS | Discovered: Actor sign-in — bring-in (PDC-18). Drop-off address and location pin — bring-in (PDC-19). Meal identity for a booked slot — bring-in (PDC-20). Share the meal lifecycle to the subscriber — bring-in (PDC-31). |
+| R11 | PASS | REQ-37 The subscriber sees the address and pin they set; the delivery person sees that same address and pin and can reach the drop-off. |
+| R12 | FAIL | Q18 brought in admin meal create and remove. Discovered lists actor sign-in, drop-off, meal identity, and subscriber lifecycle. Admin meal create is silent. |
 | R13 | PASS | Subscriber → healthy-foods; Meal booking record → healthy-foods-api. |
 | R14 | PASS | JRN-04 1. Admin adds the delivery person; the delivery person signs in. 2. Delivery person opens ready meals and sees the ready meal, drop-off address and pin. 3. Delivery person hands the meal over and marks delivered. |
 | R15 | PASS | Counted thing: meals booked versus meals delivered. Threshold: more than 90% delivered. Window: 8 weeks from first release. Guardrail: cancelled booked meals stay under 10%. |
-| R16 | FAIL | REQ-34 A subscriber signs up with email and signs in — no MSG for a failed sign-in. JRN-01 step 4 Subscriber sets a drop-off address and pin — what the subscriber sees is not said. |
+| R16 | PASS | MSG-13 Sign-in did not succeed. You are not signed in. You can try signing in again. JRN-01 step 4 Subscriber sets a drop-off address and pin and sees the address and pin they set. |
 | R17 | PASS | STA-01 booked; STA-02 ready; STA-03 cancelled; STA-04 delivered. Lifecycle create in, change in, retire in, dependency-lost in. |
-| R18 | PASS | Discovered actor sign-in bring-in PDC-18; drop-off bring-in PDC-19; meal identity bring-in PDC-20; subscriber lifecycle bring-in PDC-31; social login and mobile later PDC-18. |
+| R18 | FAIL | Q18 C brought in admin meal create and remove, and meal-plan transfer confirmation on removal. Candidate discovered list does not name that surface. |
 
-Material FAIL count: 6 (R7a, R7b, R8, R9, R11, R16).
+Material FAIL count: 3 (R8, R12, R18).
 
 ### Pass 2 — consistency
 
 | ID | Verdict | Severity | Quote |
 |---|---|---|---|
-| V1 | FAIL | should-fix | REQ-37 can use maps navigation. REQ-42 Admin opens the dashboard. |
+| V1 | PASS | none | REQ-37 the delivery person sees that same address and pin and can reach the drop-off. REQ-42 Admin opens sliced metrics. |
 | V2 | PASS | none | Adjacent live PRDs: none. `docs/prd/` holds no live PRD. |
-| V3 | FAIL | critical | REQ-02 The subscriber sees the pause, skip, or diet profile on the plan. |
+| V3 | PASS | none | REQ-02 The subscriber sees the plan paused. REQ-43 The subscriber sees that week skipped. REQ-44 The subscriber sees the diet profile on the plan. |
 | V4 | PASS | none | waiting bound 60 s and 5 min match nfr Performance: become failure after 60 seconds, or after 5 minutes for payment. |
-| V5 | FAIL | should-fix | PDC-21 Owner withdrew the earlier close. Q4 answer is refute. ASM-03 remains open. |
+| V5 | FAIL | should-fix | lint prd answer-unfolded: readiness Q15, Q16, Q17, and Q18 are answered for candidate 1 and the revise has no decision for them. |
 
-Critical count: 2 (V3, H1).
+Critical count: 0.
 
 ### Pass 3 — honesty
 
 | ID | Verdict | Severity | Quote |
 |---|---|---|---|
-| H1 | FAIL | critical | CAP-01 partial cites REQ-02; REQ-02 is the successful pause, skip, or diet save. Admin payments tagged to users (REQ-41) are not in exposures. PDC-21 says the owner withdrew Q4; questions.md Q4 is refute. |
+| H1 | PASS | none | CAP-01 partial cites REQ-45: a diet profile save lands and a pause save does not. Exposure payments and subscriptions tagged to users matches REQ-41 Admin sees payments and subscriptions tagged to users. ASM-03 status open matches the assumptions table. |
 
 Handover: **no**.
 
@@ -104,9 +94,9 @@ Handover: **no**.
 
 **revise** candidate 1
 
-1. Candidate 1 is handover no: material FAILs on R7a, R7b, R8, R9, R11, R16 and Critical V3, H1. (rows: R7a, R7b, R8, R9, R11, R16, V3, H1)
-2. ASM-03 is still open on the candidate after Q4 closed it refuted; the revise left that close unfolded. (candidate 1, rows: R8, V5)
-3. Sign-in email is stored and shown with no untrusted-input handling and no declared data flow; failed sign-in has no MSG. (candidate 1, rows: R7a, R7b, R16)
+1. Q18 is an answered root scope-change that applies to candidate 1 and is not yet a decision in it. (candidate 1, rows: R18)
+2. Candidate 1 is handover no: material FAILs on R8, R12, and R18, and lint `answer-unfolded` fails V5. (rows: R8, R12, R18, V5)
+3. Q18 brought in admin meal create and remove; the candidate does not name that discovered surface. (candidate 1, rows: R12, R18)
 
 ## manifest
 
@@ -114,7 +104,7 @@ Handover: **no**.
 {
   "id": "INIT-HF-001",
   "stage": "candidate-1",
-  "round": 2,
+  "round": 3,
   "history": [
     {
       "round": 1,
@@ -122,13 +112,21 @@ Handover: **no**.
       "failed": ["R4", "R6", "R7a", "R7b", "R8", "R11", "R14", "R16", "R18", "V1", "V3", "V4", "V5", "H1"],
       "candidate": 1,
       "consistency": false
+    },
+    {
+      "round": 2,
+      "action": "revise",
+      "failed": ["R7a", "R7b", "R8", "R9", "R11", "R16", "V1", "V3", "V5", "H1"],
+      "candidate": 1,
+      "consistency": false
     }
   ],
   "escalation": null,
   "consistency": false,
-  "context_gaps": {"1": 0, "2": 0},
+  "context_gaps": {"1": 0, "2": 0, "3": 0},
   "regressions": [
-    {"row": "R9", "changed": ["REQ-34", "REQ-35", "REQ-36", "REQ-38", "Q1", "Q3"]}
+    {"row": "R12", "changed": ["Q15", "Q18"]},
+    {"row": "R18", "changed": ["Q15", "Q18"]}
   ],
   "judge": {
     "mode": "sub-agent",
@@ -160,9 +158,9 @@ Handover: **no**.
     "prayog-skills/references/sources.md"
   ],
   "sources": [
-    {"artifact": "prd-candidate", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001/1.md", "commit": "6009b53efe5edc1212ff70084ae77fed4ef7ab54", "status": "unsigned"},
+    {"artifact": "prd-candidate", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001/1.md", "commit": "d2d463bbf0af83455b7052ef15f23980b8074616", "status": "unsigned"},
     {"artifact": "outline", "repo": "nirman-box/healthy-foods-meta", "path": "docs/outline/INIT-HF-001.md", "commit": "5cfdd3535a08f59b75b08b928f429a787f3c6df8", "status": "unsigned"},
-    {"artifact": "prd", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001.md", "commit": "6009b53efe5edc1212ff70084ae77fed4ef7ab54", "status": "missing"}
+    {"artifact": "prd", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001.md", "commit": "d2d463bbf0af83455b7052ef15f23980b8074616", "status": "missing"}
   ],
   "callouts": [
     {"source": "prd-candidate", "what": "candidate 1 is on initiative/INIT-HF-001 and is not signed on develop", "effect": "readiness judged the lane copy"},
@@ -181,45 +179,50 @@ Handover: **no**.
         "R5": {"verdict": "PASS", "quote": "REQ-17 The change is refused and they see MSG-10. REQ-34 A subscriber signs up with email and signs in."},
         "R6": {"verdict": "PASS", "quote": "CTR-01 Provider Razorpay, Consumer healthy-foods. CTR-02 Provider healthy-foods-api, Consumer healthy-foods."},
         "R7": {"verdict": "PASS", "material": true, "quote": "Security specified; Migration N/A — no live product data to move; Rollback N/A — first release of this item."},
-        "R7a": {"verdict": "FAIL", "quote": "REQ-34 A subscriber signs up with email and signs in. Email is not in untrusted_input."},
-        "R7b": {"verdict": "FAIL", "quote": "REQ-34 sign-up with email; REQ-41 Admin sees payments and subscriptions tagged to users. Email and subscriptions are not declared data flows."},
+        "R7a": {"verdict": "PASS", "quote": "Sign-in email handling: reject empty or malformed email. Sign-in password handling: never shown. Q16 answered OPQ-02."},
+        "R7b": {"verdict": "PASS", "quote": "Sign-in email kept on the account while the account exists; seen by that actor and admin; basis sign-in. Q17 answered A."},
         "R8": {"verdict": "FAIL", "quote": "Open assumption: ASM-03: undelivered booked meals stay at or below 30% in the 8 weeks from first release — kill, evidence none. Q4 closed ASM-03 refuted."},
-        "R9": {"verdict": "FAIL", "quote": "None. Readiness round 1 closed every open question. REQ-34 sign-in and REQ-38 kitchen sees the meal and the slot leave spec to guess failed sign-in and who names the meal."},
+        "R9": {"verdict": "PASS", "quote": "OPQ-01 Who names the meal on a booked slot? OPQ-02 How are sign-in email and password made safe? OPQ-03 Where is sign-in email kept."},
         "R10": {"verdict": "PASS", "quote": "Nutrition catalog and recommendations, because the job is receiving booked meals, not browsing foods."},
-        "R11": {"verdict": "FAIL", "quote": "REQ-37 The delivery person sees that same address and pin, and can use maps navigation."},
-        "R12": {"verdict": "PASS", "quote": "Discovered: Actor sign-in — bring-in (PDC-18). Drop-off — bring-in (PDC-19). Meal identity — bring-in (PDC-20). Share the meal lifecycle — bring-in (PDC-31)."},
+        "R11": {"verdict": "PASS", "quote": "REQ-37 The subscriber sees the address and pin they set; the delivery person sees that same address and pin and can reach the drop-off."},
+        "R12": {"verdict": "FAIL", "quote": "Q18 brought in admin meal create and remove. Discovered lists actor sign-in, drop-off, meal identity, and subscriber lifecycle. Admin meal create is silent."},
         "R13": {"verdict": "PASS", "quote": "Subscriber → healthy-foods; Meal booking record → healthy-foods-api."},
         "R14": {"verdict": "PASS", "quote": "JRN-04 1. Admin adds the delivery person; the delivery person signs in. 2. Delivery person opens ready meals and sees the ready meal, drop-off address and pin. 3. Delivery person hands the meal over and marks delivered."},
         "R15": {"verdict": "PASS", "quote": "Counted thing: meals booked versus meals delivered. Threshold: more than 90% delivered. Window: 8 weeks from first release."},
-        "R16": {"verdict": "FAIL", "quote": "REQ-34 A subscriber signs up with email and signs in — no MSG for a failed sign-in. JRN-01 step 4 Subscriber sets a drop-off address and pin."},
+        "R16": {"verdict": "PASS", "quote": "MSG-13 Sign-in did not succeed. You are not signed in. You can try signing in again. JRN-01 step 4 Subscriber sets a drop-off address and pin and sees the address and pin they set."},
         "R17": {"verdict": "PASS", "quote": "STA-01 booked; STA-02 ready; STA-03 cancelled; STA-04 delivered. Lifecycle create in, change in, retire in, dependency-lost in."},
-        "R18": {"verdict": "PASS", "quote": "Discovered actor sign-in bring-in PDC-18; drop-off bring-in PDC-19; meal identity bring-in PDC-20; subscriber lifecycle bring-in PDC-31."},
-        "V1": {"verdict": "FAIL", "severity": "should-fix", "quote": "REQ-37 can use maps navigation. REQ-42 Admin opens the dashboard."},
+        "R18": {"verdict": "FAIL", "quote": "Q18 C brought in admin meal create and remove, and meal-plan transfer confirmation on removal. Candidate discovered list does not name that surface."},
+        "V1": {"verdict": "PASS", "severity": "none", "quote": "REQ-37 the delivery person sees that same address and pin and can reach the drop-off. REQ-42 Admin opens sliced metrics."},
         "V2": {"verdict": "PASS", "severity": "none", "quote": "Adjacent live PRDs: none."},
-        "V3": {"verdict": "FAIL", "severity": "critical", "quote": "REQ-02 The subscriber sees the pause, skip, or diet profile on the plan."},
+        "V3": {"verdict": "PASS", "severity": "none", "quote": "REQ-02 The subscriber sees the plan paused. REQ-43 The subscriber sees that week skipped. REQ-44 The subscriber sees the diet profile on the plan."},
         "V4": {"verdict": "PASS", "severity": "none", "quote": "waiting bound 60 s and 5 min match nfr Performance: become failure after 60 seconds, or after 5 minutes for payment."},
-        "V5": {"verdict": "FAIL", "severity": "should-fix", "quote": "PDC-21 Owner withdrew the earlier close. Q4 answer is refute. ASM-03 remains open."},
-        "H1": {"verdict": "FAIL", "severity": "critical", "quote": "CAP-01 partial cites REQ-02; REQ-02 is the successful pause, skip, or diet save. Admin payments tagged to users (REQ-41) are not in exposures."}
+        "V5": {"verdict": "FAIL", "severity": "should-fix", "quote": "lint prd answer-unfolded: readiness Q15, Q16, Q17, and Q18 are answered for candidate 1 and the revise has no decision for them."},
+        "H1": {"verdict": "PASS", "severity": "none", "quote": "CAP-01 partial cites REQ-45: a diet profile save lands and a pause save does not. Exposure payments and subscriptions tagged to users matches REQ-41."}
       },
       "adjacent_checks": [],
       "exposure_checks": [
         {"what": "booked meal and cancel or ready mark", "holds": true, "prose_id": "REQ-38", "quote": "Kitchen staff open a booked meal and see the meal and the slot. REQ-08 mark ready. REQ-33 mark cancelled."},
-        {"what": "ready meal and drop-off", "holds": true, "prose_id": "REQ-37", "quote": "The delivery person sees that same address and pin, and can use maps navigation."},
+        {"what": "ready meal and drop-off", "holds": true, "prose_id": "REQ-37", "quote": "The delivery person sees that same address and pin and can reach the drop-off."},
         {"what": "every order's status", "holds": true, "prose_id": "REQ-11", "quote": "Admin sees every order's status."},
-        {"what": "diet profile", "holds": true, "prose_id": "PDC-33", "quote": "Kitchen sees the diet profile for meal preparation."}
+        {"what": "diet profile", "holds": true, "prose_id": "PDC-33", "quote": "Kitchen sees the diet profile for meal preparation."},
+        {"what": "payments and subscriptions tagged to users", "holds": true, "prose_id": "REQ-41", "quote": "Admin sees payments and subscriptions tagged to users."}
       ],
       "data_checks": [
         {"data": "payment details", "to": "the application", "holds": true, "prose_id": "PDC-23", "quote": "Payment details stay in the application; Razorpay manages payment at the gateway; admin can track payments and subscriptions tagged to users."},
         {"data": "diet profile", "to": "the repeating plan", "holds": true, "prose_id": "PDC-24", "quote": "Diet profile kept on the repeating plan while the plan exists; seen by subscriber and kitchen staff; basis: meal preparation."},
         {"data": "booked ready cancelled delivered counts", "to": "meal booking record", "holds": true, "prose_id": "PDC-25", "quote": "Booked, ready, cancelled, delivered counts kept on the meal booking record; records are not deleted."},
-        {"data": "drop-off address and location pin", "to": "the booked meal", "holds": true, "prose_id": "PDC-32", "quote": "Drop-off address and location pin kept for the booked meal; seen by the subscriber and the delivery person; basis: delivery."}
+        {"data": "drop-off address and location pin", "to": "the booked meal", "holds": true, "prose_id": "PDC-32", "quote": "Drop-off address and location pin kept for the booked meal; seen by the subscriber and the delivery person; basis: delivery."},
+        {"data": "subscriptions tagged to users", "to": "the application", "holds": true, "prose_id": "PDC-35", "quote": "Subscriptions tagged to users kept; records are not deleted; seen by admin; basis: audit and support."},
+        {"data": "sign-in email", "to": "the account", "holds": true, "prose_id": "OPQ-03", "quote": "Sign-in email: OPQ-03: where sign-in email is kept, who sees it, how long, and on what basis. Q17 answered A."}
       ],
       "input_checks": [
         {"input": "diet profile", "holds": true, "prose_id": "PDC-26", "quote": "diet profile reject empty or over-long values."},
         {"input": "payment details", "holds": true, "prose_id": "PDC-26", "quote": "payment details stay in the application and are never shown raw."},
         {"input": "drop-off", "holds": true, "prose_id": "PDC-26", "quote": "drop-off address and pin must be present before the delivery person sees them."},
         {"input": "kitchen ready or cancelled mark", "holds": true, "prose_id": "PDC-26", "quote": "kitchen mark reject empty or over-long values."},
-        {"input": "delivery delivered mark", "holds": true, "prose_id": "PDC-26", "quote": "delivery mark reject empty or over-long values."}
+        {"input": "delivery delivered mark", "holds": true, "prose_id": "PDC-26", "quote": "delivery mark reject empty or over-long values."},
+        {"input": "sign-in email", "holds": true, "prose_id": "OPQ-02", "quote": "Sign-in email and password handling waits on OPQ-02. Handling: reject empty or malformed email."},
+        {"input": "sign-in password", "holds": true, "prose_id": "OPQ-02", "quote": "Sign-in email and password handling waits on OPQ-02. Handling: never shown."}
       ],
       "state_checks": [
         {"id": "STA-01", "holds": true, "prose_id": "STA-01", "quote": "booked: the subscriber has a meal on the plan for a slot. REQ-03 The meal is booked (STA-01)."},
@@ -234,9 +237,9 @@ Handover: **no**.
     "action": "revise",
     "n": 1,
     "reasons": [
-      {"id": "1", "text": "Candidate 1 is handover no: material FAILs on R7a, R7b, R8, R9, R11, R16 and Critical V3, H1.", "candidate": 1, "rows": ["R7a", "R7b", "R8", "R9", "R11", "R16", "V3", "H1"]},
-      {"id": "2", "text": "ASM-03 is still open on the candidate after Q4 closed it refuted; the revise left that close unfolded.", "candidate": 1, "rows": ["R8", "V5"]},
-      {"id": "3", "text": "Sign-in email is stored and shown with no untrusted-input handling and no declared data flow; failed sign-in has no MSG.", "candidate": 1, "rows": ["R7a", "R7b", "R16"]}
+      {"id": "1", "text": "Q18 is an answered root scope-change that applies to candidate 1 and is not yet a decision in it.", "candidate": 1, "rows": ["R18"]},
+      {"id": "2", "text": "Candidate 1 is handover no: material FAILs on R8, R12, and R18, and lint answer-unfolded fails V5.", "candidate": 1, "rows": ["R8", "R12", "R18", "V5"]},
+      {"id": "3", "text": "Q18 brought in admin meal create and remove; the candidate does not name that discovered surface.", "candidate": 1, "rows": ["R12", "R18"]}
     ]
   },
   "handoff": {"stage": "run-readiness", "outcome": "findings"}

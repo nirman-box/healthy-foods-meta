@@ -357,3 +357,99 @@ on-behalf-of: Ankit Verma
 - round: 1
 - applies-to: 1
 - targets: PDC-31, R18
+
+## Q15 — Who names the meal · round 3, 1 of 3
+
+- question: Who names the meal on a booked slot for work item INIT-HF-001?
+- scenario: A subscriber books a meal for a slot (requirement REQ-03) and kitchen staff open that booked meal (requirement REQ-38). Open question OPQ-01 is still open: who names the meal. Readiness Q3 already brought meal identity in so kitchen staff see the meal and the slot, but it did not settle who names the meal. Spec would otherwise guess whether the subscriber, kitchen staff, or admin names it.
+- example: When a subscriber books a meal for a slot, the subscriber names the meal. Kitchen staff see that name and the slot.
+- recommendation: A — Open question OPQ-01’s default already has the subscriber name the meal at booking, and requirement REQ-03 already shows the subscriber the meal and the slot. Kitchen staff naming or admin naming would add a step readiness Q3 did not require.
+- rests-on: Open question OPQ-01 default has the subscriber name the meal when booking and kitchen see that name and the slot [observed: docs/prd/INIT-HF-001/1.md OPQ-01]; readiness Q3 brought in that kitchen staff see the meal and the slot [observed: Q3]; requirement REQ-03 has the subscriber book a meal for a slot and see the meal and the slot [observed: docs/prd/INIT-HF-001/1.md REQ-03]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | The subscriber names the meal when booking; kitchen staff see that name and the slot | Matches open question OPQ-01’s default, and requirement REQ-03 already has the subscriber see the meal and the slot | The subscriber must supply a meal name the product does not list from a catalog |
+| **B** | Kitchen staff name the meal for each slot; the subscriber sees that name when they book | Kitchen staff name what they will prepare | The subscriber cannot name the meal they book, and kitchen staff must name every slot before booking |
+| **C** | Admin names the meal for each slot; the subscriber and kitchen staff see that name | One named list of meals without a nutrition catalog | Adds an admin naming step the outline did not list, inside the 8-week appetite |
+
+- raiser: product-manager
+- blocks: true
+- kind: user-visible
+- answer: meals are pre set by admin- he creates the meals in the admin portal- new meals are added and exisitng ones can be removed aswell. In case of removal the meal plan needs transfer confirmation to new meal plan by the admin
+- answered-by: owner
+- round: 3
+- applies-to: 1
+- targets: OPQ-01
+
+## Q16 — Sign-in email and password · round 3, 2 of 4
+
+- question: How are sign-in email and password made safe on work item INIT-HF-001?
+- scenario: A subscriber signs up with email and signs in (requirement REQ-34). Kitchen staff or the delivery person signs in after admin added them (requirement REQ-35). The first person who signs up becomes admin (requirement REQ-36). Open question OPQ-02 is still open: how sign-in email and password are made safe. Spec would otherwise guess what is rejected and whether a password is shown. Email and password can take different handling, so one option may accept the default for one input and not the other. Round 3 now has 4 questions because readiness Q15 added admin meal create and remove as discovered surface still to ask.
+- example: Sign-in email is rejected when it is empty or malformed. A password is never shown.
+- recommendation: A — Open question OPQ-02’s default already rejects empty or malformed email and never shows a password. Showing a password to admin, or storing a malformed email, would leave sign-in less safe than that default.
+- rests-on: Open question OPQ-02 default is reject empty or malformed email and never show a password [observed: docs/prd/INIT-HF-001/1.md OPQ-02]. Requirement REQ-34 has a subscriber sign up with email and sign in [observed: docs/prd/INIT-HF-001/1.md REQ-34]. Untrusted input handling for sign-in email and password waits on open question OPQ-02 [observed: docs/prd/INIT-HF-001/1.md nfr]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Apply the default to both: reject empty or malformed sign-in email, and never show a password | Matches open question OPQ-02’s default, and a password is not shown back | A malformed email is refused, so the actor must correct it before sign-in |
+| **B** | Apply the default to sign-in email only: reject empty or malformed email. A password is stored and may be shown to admin | Admin can read a password when supporting an account | A shown password is a user-visible secret, which the default never shows |
+| **C** | Apply the default to password only: never show a password. Sign-in email is stored as entered, including empty or malformed | Sign-up is not blocked on email shape | An empty or malformed email can be stored and used to sign in |
+
+- raiser: product-manager
+- blocks: true
+- kind: user-visible
+- answer: this is engineering decision and well teken in design phase- not a product call-
+- answered-by: owner
+- round: 3
+- applies-to: 1
+- targets: OPQ-02
+
+## Q17 — Sign-in email retention · round 3, 3 of 4
+
+- question: Where is sign-in email kept, who can see it, how long is it kept, and on what basis for work item INIT-HF-001?
+- scenario: A subscriber signs up with email and signs in (requirement REQ-34). Kitchen staff or the delivery person signs in after admin added them (requirement REQ-35). The first person who signs up becomes admin (requirement REQ-36). Open question OPQ-03 is still open: where sign-in email is kept, who sees it, how long, and on what basis. Spec would otherwise guess the hold, the viewers, and the basis.
+- example: Sign-in email is kept on the account while the account exists. That actor and admin see it. Basis: sign-in.
+- recommendation: A — Open question OPQ-03's default already keeps the email on the account while the account exists, seen by that actor and admin, for sign-in. A shorter hold would drop sign-in between visits, and adding kitchen staff or the delivery person as viewers is not needed for them to act on meals.
+- rests-on: Open question OPQ-03 default is kept on the account while the account exists and seen by that actor and admin with basis sign-in [observed: docs/prd/INIT-HF-001/1.md OPQ-03]; requirement REQ-34 has a subscriber sign up with email and sign in [observed: docs/prd/INIT-HF-001/1.md REQ-34]; sign-in email retention waits on open question OPQ-03 [observed: docs/prd/INIT-HF-001/1.md nfr]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Keep sign-in email on the account while the account exists. That actor and admin see it. Basis: sign-in | Matches open question OPQ-03's default, and the actor can sign in for as long as the account exists | The email stays after a pause, until the account itself ends |
+| **B** | Keep sign-in email only for the sign-in attempt. That actor sees it. Basis: sign-in | Least hold of the email | The actor cannot sign in again from a kept account email |
+| **C** | Keep sign-in email on the account while the account exists. That actor, admin, kitchen staff, and the delivery person see it. Basis: sign-in | Kitchen staff and the delivery person can match a meal to a signed-in person | Kitchen staff and the delivery person were not named as viewers of sign-in email |
+
+- raiser: product-manager
+- blocks: true
+- kind: data-flow
+- answer: A — Keep sign-in email on the account while the account exists. That actor and admin see it. Basis: sign-in
+- answered-by: owner
+- round: 3
+- applies-to: 1
+- targets: OPQ-03
+
+## Q18 — Admin meal create and remove · round 3, 4 of 4
+
+- question: Should admin meal create and remove, and meal-plan transfer confirmation on removal, be cut from this item, left later, or brought in?
+- scenario: Readiness Q15 settled open question OPQ-01: meals are preset by admin, who creates meals in the admin portal, can add new meals and remove existing ones, and on removal admin confirms transfer of the meal plan to a new meal plan. The outline in-scope admin work is scope item SCP-09: admin tracks orders. Readiness Q3 already brought in meal identity so kitchen staff see the meal and the slot. Admin creating and removing meals, and transfer confirmation on removal, are beyond the outline. Spec would otherwise guess whether that admin meal list is in this phase.
+- example: Admin meal create and remove, and meal-plan transfer confirmation on removal, are in this item. Admin creates meals in the admin portal, can add new meals and remove existing ones. If a meal is removed, admin confirms transfer of the meal plan to a new meal plan. Kitchen staff see the meal and the slot. A nutrition catalog stays out.
+- recommendation: C — Readiness Q3 already requires kitchen staff to see the meal this phase, and readiness Q15 named admin as who presets those meals. Cut or later would leave this phase with meal identity and no admin meal list to create the meals kitchen staff must see.
+- rests-on: Readiness Q15 answer is meals are preset by admin who creates meals in the admin portal and can add new meals and remove existing ones and on removal admin confirms transfer to a new meal plan [observed: Q15]; readiness Q3 brought in that kitchen staff see the meal and the slot [observed: Q3]; outline in-scope admin work is scope item SCP-09 admin tracks orders [observed: docs/outline/INIT-HF-001.md ## scope]; nutrition catalog and recommendations are out of scope [observed: docs/outline/INIT-HF-001.md ## non-goals]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Cut: this item does not add admin meal create or remove, and does not add meal-plan transfer confirmation on removal. Kitchen staff still see the meal and the slot as readiness Q3 brought in | Keeps the 8-week phase on the outline scope, including admin tracking orders | Readiness Q15 named admin as who presets meals, and a cut leaves no admin meal list in this item |
+| **B** | Later: admin meal create and remove, and meal-plan transfer confirmation on removal, wait for a later phase. This phase kitchen staff still see the meal and the slot | Names the surface for later, and keeps this phase on the outline | This phase still has no admin meal list, while readiness Q15 said admin presets the meals |
+| **C** | Bring in: admin creates meals in the admin portal, can add new meals and remove existing ones. If a meal is removed, admin confirms transfer of the meal plan to a new meal plan | Matches readiness Q15, and kitchen staff can see a meal admin created | Adds admin meal create, remove, and transfer confirmation the outline did not list, inside the 8-week appetite. A nutrition catalog stays out |
+
+- raiser: product-manager
+- blocks: true
+- kind: scope-change
+- answer: C — Bring in: admin creates meals in the admin portal, can add new meals and remove existing ones. If a meal is removed, admin confirms transfer of the meal plan to a new meal plan
+- answered-by: owner
+- round: 3
+- applies-to: 1
+- targets: R18
