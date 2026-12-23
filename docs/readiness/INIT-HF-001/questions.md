@@ -21,7 +21,7 @@ on-behalf-of: Ankit Verma
 - scenario: A subscriber starts a plan, kitchen staff mark a meal, a delivery person marks delivered, and admin opens every order. Candidate 1 refuses another actor’s action (requirement REQ-17, requirement REQ-28, requirement REQ-29, requirement REQ-30, requirement REQ-31, requirement REQ-32) but never says how the product knows who is acting. Spec would otherwise guess whether those refusals can hold in this phase.
 - example: Actor sign-in is in this item: each actor signs in before they act. Someone who is not the subscriber, kitchen staff, the delivery person, or admin is refused and sees message MSG-10.
 - recommendation: C — The chosen shape has four people acting on the same orders, and the candidate already refuses the wrong actor. Without sign-in, spec would guess how those refusals work. Cut or later would leave that guess in this phase.
-- rests-on: Candidate 1 lists actor sign-in as discovered surface open question OPQ-01, default bring-in [observed: docs/prd/INIT-HF-001/1.md OPQ-01]; unauthorized plan, book, pay, kitchen, delivery, and admin actions are refused with message MSG-10 [observed: docs/prd/INIT-HF-001/1.md REQ-17, REQ-28–REQ-32]; the outline names subscriber, kitchen staff, delivery person, and admin, and does not name sign-in [observed: docs/outline/INIT-HF-001.md ## actors]
+- rests-on: Candidate 1 lists actor sign-in as discovered surface [observed: docs/prd/INIT-HF-001/1.md]; unauthorized plan, book, pay, kitchen, delivery, and admin actions are refused with message MSG-10 [observed: docs/prd/INIT-HF-001/1.md REQ-17, REQ-28–REQ-32]; the outline names subscriber, kitchen staff, delivery person, and admin, and does not name sign-in [observed: docs/outline/INIT-HF-001.md ## actors]
 - options:
 
 | option | text | pros | cons |
@@ -37,7 +37,7 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-01
+- targets: PDC-18, R18
 
 ## Q2 — Drop-off address · round 1, 2 of 13
 
@@ -45,7 +45,7 @@ on-behalf-of: Ankit Verma
 - scenario: Journey JRN-04 has the delivery person open ready meals and see the ready meal and the drop-off. Outline Q10 already lets the delivery person see the drop-off, but candidate 1 never says how that drop-off is captured. Spec would otherwise guess where the address comes from.
 - example: Drop-off address capture is in this item: the subscriber sets a drop-off, and the delivery person sees that drop-off with the ready meal.
 - recommendation: C — Outline Q10 already lets the delivery person see the drop-off, and journey JRN-04 already shows it. Without capture, spec would guess the address. Cut or later would leave delivery without the drop-off this shape already uses.
-- rests-on: Candidate 1 lists drop-off address capture as discovered surface open question OPQ-02, default bring-in [observed: docs/prd/INIT-HF-001/1.md OPQ-02]; the delivery person sees the ready meal and drop-off on journey JRN-04 [observed: docs/prd/INIT-HF-001/1.md JRN-04]; outline Q10 lets the delivery person see the ready meal and drop-off [observed: docs/outline/INIT-HF-001.md Q10]; the outline in-scope list does not name drop-off capture [observed: docs/outline/INIT-HF-001.md ## scope]
+- rests-on: Candidate 1 lists drop-off address capture as discovered surface [observed: docs/prd/INIT-HF-001/1.md]; the delivery person sees the ready meal and drop-off on journey JRN-04 [observed: docs/prd/INIT-HF-001/1.md JRN-04]; outline Q10 lets the delivery person see the ready meal and drop-off [observed: docs/outline/INIT-HF-001.md Q10]; the outline in-scope list does not name drop-off capture [observed: docs/outline/INIT-HF-001.md ## scope]
 - options:
 
 | option | text | pros | cons |
@@ -61,7 +61,7 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-02
+- targets: PDC-19, PDC-32, R18
 
 ## Q3 — Meal identity · round 1, 3 of 13
 
@@ -69,7 +69,7 @@ on-behalf-of: Ankit Verma
 - scenario: A subscriber books a meal for a slot, and kitchen staff see the booked meal and mark it ready or cancelled. Candidate 1 never says what meal was booked. A nutrition catalog is already out of scope. Spec would otherwise guess what kitchen prepares and what the subscriber booked.
 - example: Meal identity is in this item: a booked meal names the meal for that slot, without a nutrition catalog. Kitchen staff see that meal name when they mark it ready or cancelled.
 - recommendation: C — Kitchen marks a booked meal ready, and the subscriber books a meal for a slot. Without a meal name, spec would guess what was booked. Cut or later would leave this phase booking a slot with no meal to prepare.
-- rests-on: Candidate 1 lists meal identity for a booked slot as discovered surface open question OPQ-03, default bring-in without a nutrition catalog [observed: docs/prd/INIT-HF-001/1.md OPQ-03]; a subscriber books a meal for a slot [observed: docs/prd/INIT-HF-001/1.md REQ-03]; kitchen staff see the booked meal and mark it ready or cancelled [observed: docs/prd/INIT-HF-001/1.md REQ-08]; a nutrition catalog and recommendations are out of scope [observed: docs/outline/INIT-HF-001.md ## non-goals]
+- rests-on: Candidate 1 lists meal identity for a booked slot as discovered surface [observed: docs/prd/INIT-HF-001/1.md]; a subscriber books a meal for a slot [observed: docs/prd/INIT-HF-001/1.md REQ-03]; kitchen staff see the booked meal and mark it ready or cancelled [observed: docs/prd/INIT-HF-001/1.md REQ-08]; a nutrition catalog and recommendations are out of scope [observed: docs/outline/INIT-HF-001.md ## non-goals]
 - options:
 
 | option | text | pros | cons |
@@ -85,7 +85,7 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-03
+- targets: PDC-20, R18
 
 ## Q4 — Kill line on undelivered meals · round 1, 4 of 13
 
@@ -140,10 +140,10 @@ on-behalf-of: Ankit Verma
 ## Q6 — Payment details retention · round 1, 6 of 14
 
 - question: How long are payment details kept, who can see them, and on what basis?
-- scenario: A subscriber pays for the plan, and payment details go to the payment gateway. Candidate 1 leaves retention and basis open on open question OPQ-05. Spec would otherwise guess how long those details stay and why they are held.
+- scenario: A subscriber pays for the plan, and payment details go to the payment gateway. Candidate 1 leaves retention and basis open. Spec would otherwise guess how long those details stay and why they are held.
 - example: Payment details go to the payment gateway, seen by the payment gateway and the subscriber. They are kept only for the pay attempt. Basis: payment.
-- recommendation: A — Payment details are forwarded for the pay attempt, and the candidate already limits who sees them to the gateway and the subscriber. Keeping them only for that attempt is the default on open question OPQ-05. A longer hold adds viewers or time the pay step does not need.
-- rests-on: Open question OPQ-05 asks how long payment details are kept and on what basis, default kept only for the pay attempt, basis payment [observed: docs/prd/INIT-HF-001/1.md OPQ-05]; payment details go to the payment gateway, seen by the payment gateway and the subscriber [observed: docs/prd/INIT-HF-001/1.md nfr]; outline Q11 keeps payment details to the payment gateway, seen by the gateway and the subscriber [observed: docs/outline/INIT-HF-001.md Q11]
+- recommendation: A — Payment details are forwarded for the pay attempt, and the candidate already limits who sees them to the gateway and the subscriber. Keeping them only for that attempt is the default. A longer hold adds viewers or time the pay step does not need.
+- rests-on: Payment details retention and basis were open on candidate 1 [observed: docs/prd/INIT-HF-001/1.md]; payment details go to the payment gateway, seen by the payment gateway and the subscriber [observed: docs/prd/INIT-HF-001/1.md nfr]; outline Q11 keeps payment details to the payment gateway, seen by the gateway and the subscriber [observed: docs/outline/INIT-HF-001.md Q11]
 - options:
 
 | option | text | pros | cons |
@@ -159,15 +159,15 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-05
+- targets: PDC-23, R7b
 
 ## Q7 — Diet profile retention · round 1, 7 of 14
 
 - question: How long is the diet profile kept, who can see it, and on what basis?
-- scenario: A subscriber sets a diet profile on the repeating plan, and kitchen staff see it to prepare the meal. Candidate 1 leaves retention and basis open on open question OPQ-06. Spec would otherwise guess how long the diet profile stays and why it is held.
+- scenario: A subscriber sets a diet profile on the repeating plan, and kitchen staff see it to prepare the meal. Candidate 1 leaves retention and basis open. Spec would otherwise guess how long the diet profile stays and why it is held.
 - example: The diet profile is kept on the repeating plan, seen by the subscriber and kitchen staff. It is kept while the plan exists. Basis: meal preparation.
-- recommendation: A — The diet profile shapes meals on the repeating plan, and kitchen staff already see it. Keeping it while the plan exists is the default on open question OPQ-06. A shorter hold would drop the profile between meals; adding admin as a viewer is not in the outline data flow.
-- rests-on: Open question OPQ-06 asks how long the diet profile is kept and on what basis, default kept while the plan exists, basis meal preparation [observed: docs/prd/INIT-HF-001/1.md OPQ-06]; the diet profile is kept on the repeating plan, seen by the subscriber and kitchen staff [observed: docs/prd/INIT-HF-001/1.md nfr]; outline Q11 keeps the diet profile on the plan, seen by the subscriber and kitchen staff [observed: docs/outline/INIT-HF-001.md Q11]
+- recommendation: A — The diet profile shapes meals on the repeating plan, and kitchen staff already see it. Keeping it while the plan exists is the default. A shorter hold would drop the profile between meals; adding admin as a viewer is not in the outline data flow.
+- rests-on: Diet profile retention and basis were open on candidate 1 [observed: docs/prd/INIT-HF-001/1.md]; the diet profile is kept on the repeating plan, seen by the subscriber and kitchen staff [observed: docs/prd/INIT-HF-001/1.md nfr]; outline Q11 keeps the diet profile on the plan, seen by the subscriber and kitchen staff [observed: docs/outline/INIT-HF-001.md Q11]
 - options:
 
 | option | text | pros | cons |
@@ -183,15 +183,15 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-06
+- targets: PDC-24, PDC-33, R7b
 
 ## Q8 — Meal booking record retention · round 1, 8 of 14
 
 - question: How long is the meal booking record kept, who can see it, and on what basis?
-- scenario: Booked, ready, cancelled, and delivered counts land on the meal booking record. Kitchen staff, the delivery person, and admin see those counts. Candidate 1 leaves retention and basis open on open question OPQ-07. Spec would otherwise guess how long the record stays and why it is held.
+- scenario: Booked, ready, cancelled, and delivered counts land on the meal booking record. Kitchen staff, the delivery person, and admin see those counts. Candidate 1 leaves retention and basis open. Spec would otherwise guess how long the record stays and why it is held.
 - example: The meal booking record holds booked, ready, cancelled, and delivered counts, seen by kitchen staff, the delivery person, and admin. It is kept through the 8-week success window. Basis: booked-versus-delivered count.
-- recommendation: A — Success and the guardrail are counted over 8 weeks from first release, and the count lands in the meal booking record. Keeping the record through that window is the default on open question OPQ-07. A shorter hold would drop the measure; a longer hold is more than the outline window needs.
-- rests-on: Open question OPQ-07 asks how long the meal booking record is kept and on what basis, default kept through the 8-week success window, basis booked-versus-delivered count [observed: docs/prd/INIT-HF-001/1.md OPQ-07]; booked, ready, cancelled, and delivered counts are kept on the meal booking record, seen by kitchen staff, delivery person, and admin [observed: docs/prd/INIT-HF-001/1.md nfr]; the success window is 8 weeks from first release and the count lands in the meal booking record [observed: docs/outline/INIT-HF-001.md ## success-measure]
+- recommendation: A — Success and the guardrail are counted over 8 weeks from first release, and the count lands in the meal booking record. Keeping the record through that window is the default. A shorter hold would drop the measure; a longer hold is more than the outline window needs.
+- rests-on: Meal booking record retention and basis were open on candidate 1 [observed: docs/prd/INIT-HF-001/1.md]; booked, ready, cancelled, and delivered counts are kept on the meal booking record, seen by kitchen staff, delivery person, and admin [observed: docs/prd/INIT-HF-001/1.md nfr]; the success window is 8 weeks from first release and the count lands in the meal booking record [observed: docs/outline/INIT-HF-001.md ## success-measure]
 - options:
 
 | option | text | pros | cons |
@@ -207,15 +207,15 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-07
+- targets: PDC-25, R7b
 
 ## Q9 — Untrusted input handling · round 1, 9 of 14
 
 - question: How is each untrusted input made safe: diet profile, payment details, drop-off, kitchen ready or cancelled mark, and delivery delivered mark?
-- scenario: Those inputs are stored, forwarded, or shown back. Candidate 1 leaves handling open on open question OPQ-08. Spec would otherwise guess what is rejected, what is stored, and whether raw payment details are shown. The inputs can take different handling, so one option may accept the default for some and not others.
+- scenario: Those inputs are stored, forwarded, or shown back. Candidate 1 leaves handling open. Spec would otherwise guess what is rejected, what is stored, and whether raw payment details are shown. The inputs can take different handling, so one option may accept the default for some and not others.
 - example: Diet profile, payment details, drop-off, kitchen marks, and delivery marks reject empty or over-long values. Raw payment details are not rendered. Drop-off address and pin must be present before the delivery person sees them.
-- recommendation: B — Q2 brought in address and pin, and Q6 keeps payment details in the application. Those two inputs need more than a shared length check. Marks and the diet profile can still use the open question OPQ-08 default.
-- rests-on: Open question OPQ-08 asks how each untrusted input is handled, default reject empty or over-long values and do not render raw payment details [observed: docs/prd/INIT-HF-001/1.md OPQ-08]; untrusted inputs are diet profile, payment details, drop-off, kitchen marks, and delivery marks [observed: docs/prd/INIT-HF-001/1.md nfr]; Q2 brought in subscriber address and location pin shown to the delivery person [observed: Q2]; Q6 keeps payment details in the application [observed: Q6]
+- recommendation: B — Q2 brought in address and pin, and Q6 keeps payment details in the application. Those two inputs need more than a shared length check. Marks and the diet profile can still use the default length check.
+- rests-on: Untrusted input handling was open on candidate 1 [observed: docs/prd/INIT-HF-001/1.md]; untrusted inputs are diet profile, payment details, drop-off, kitchen marks, and delivery marks [observed: docs/prd/INIT-HF-001/1.md nfr]; Q2 brought in subscriber address and location pin shown to the delivery person [observed: Q2]; Q6 keeps payment details in the application [observed: Q6]
 - options:
 
 | option | text | pros | cons |
@@ -231,20 +231,20 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-08
+- targets: PDC-26, R7a
 
 ## Q10 — Wait bound · round 1, 10 of 14
 
 - question: After what wait does a save, pay, mark, or read become failure?
-- scenario: A subscriber, kitchen staff, the delivery person, or admin waits on a save, pay, mark, or read. Candidate 1 shows message MSG-11 until the wait bound, then message MSG-12 or message MSG-06. The bound is still open on open question OPQ-09. Spec would otherwise guess the duration. The bound must be a duration.
+- scenario: A subscriber, kitchen staff, the delivery person, or admin waits on a save, pay, mark, or read. Candidate 1 shows message MSG-11 until the wait bound, then message MSG-12 or message MSG-06. The bound was still open. Spec would otherwise guess the duration. The bound must be a duration.
 - example: A save, pay, mark, or read shows message MSG-11 while it is in flight. After 30 seconds it becomes failure: message MSG-12, or message MSG-06 if payment is still unpaid.
-- recommendation: A — One duration is enough for this phase, and 30 seconds is the default on open question OPQ-09. A longer pay-only bound can wait until real waits are seen. The bound must stay a duration, not “until it finishes.”
-- rests-on: Open question OPQ-09 asks after what wait a save, pay, mark, or read becomes failure, default 30 seconds [observed: docs/prd/INIT-HF-001/1.md OPQ-09]; waits show message MSG-11 and become failure after the bound in OPQ-09 [observed: docs/prd/INIT-HF-001/1.md nfr]; requirement REQ-13 shows message MSG-11 until the wait bound, then message MSG-12 [observed: docs/prd/INIT-HF-001/1.md REQ-13]
+- recommendation: A — One duration is enough for this phase, and 30 seconds is the candidate default. A longer pay-only bound can wait until real waits are seen. The bound must stay a duration, not “until it finishes.”
+- rests-on: The wait bound was open on candidate 1, default 30 seconds [observed: docs/prd/INIT-HF-001/1.md]; waits show message MSG-11 and become failure after the bound [observed: docs/prd/INIT-HF-001/1.md nfr]; requirement REQ-13 shows message MSG-11 until the wait bound, then message MSG-12 [observed: docs/prd/INIT-HF-001/1.md REQ-13]
 - options:
 
 | option | text | pros | cons |
 |---|---|---|---|
-| **A** | 30 seconds: after 30 seconds the wait becomes failure and the actor sees message MSG-12, or message MSG-06 if payment is still unpaid | One bound for every wait, matching the open question OPQ-09 default | A slow payment gateway may fail a pay that would have succeeded after 30 seconds |
+| **A** | 30 seconds: after 30 seconds the wait becomes failure and the actor sees message MSG-12, or message MSG-06 if payment is still unpaid | One bound for every wait, matching the candidate default | A slow payment gateway may fail a pay that would have succeeded after 30 seconds |
 | **B** | 60 seconds: after 60 seconds the wait becomes failure and the actor sees message MSG-12, or message MSG-06 if payment is still unpaid | More room for a slow pay or save | Every actor waits longer before they can retry |
 | **C** | 30 seconds for save, mark, and read; 60 seconds for payment | Pay can take longer than a plan save | Two bounds for spec to carry, and actors see different waits |
 
@@ -255,15 +255,15 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-09
+- targets: PDC-27, R4
 
 ## Q11 — Message wording · round 1, 11 of 14
 
 - question: What words does each refusal, error, empty state, and wait show?
-- scenario: A subscriber, kitchen staff, the delivery person, or admin meets a cancel-after-timeline refusal, a failed pay, an empty list, an unauthorized action, a wait, or a failed save. Candidate 1 leaves wording open on open question OPQ-10, with default words on each message. Exact words are a two-way door; what happened and what to do next still need to be settled. Messages can take different words, so one option may accept the defaults for some and not others.
+- scenario: A subscriber, kitchen staff, the delivery person, or admin meets a cancel-after-timeline refusal, a failed pay, an empty list, an unauthorized action, a wait, or a failed save. Candidate 1 leaves wording open, with default words on each message. Exact words are a two-way door; what happened and what to do next still need to be settled. Messages can take different words, so one option may accept the defaults for some and not others.
 - example: Message MSG-05 This meal can no longer be cancelled. You can pause or skip a later meal on the plan. Message MSG-06 Payment did not go through. The plan is unpaid. You can try paying again. Message MSG-07 There is no booked meal to mark. Check again when a subscriber books. Message MSG-08 There is no ready meal to deliver. Check again when kitchen marks a meal ready. Message MSG-09 There are no orders yet. Check again after a subscriber books. Message MSG-10 You cannot do that on this order. Use the action for your role. Message MSG-11 Still working. Stay on this step. A save, mark, or read can take up to 60 seconds. A pay can take up to 5 minutes. Message MSG-12 That did not finish. Try again.
 - recommendation: B — The defaults already say what happened and what to do next. Q10 set two wait bounds, so the wait message should name them. Other messages can keep their defaults.
-- rests-on: Open question OPQ-10 asks what words each refusal, error, empty state, and wait show, default each MSG default on candidate 1 [observed: docs/prd/INIT-HF-001/1.md OPQ-10]; message MSG-11 default words are Still working. Stay on this step. [observed: docs/prd/INIT-HF-001/1.md MSG-11]; Q10 set 60 seconds for a save, mark, or read and 5 minutes for payment [observed: Q10]
+- rests-on: Message wording was open on candidate 1, default each MSG default [observed: docs/prd/INIT-HF-001/1.md]; message MSG-11 default words are Still working. Stay on this step. [observed: docs/prd/INIT-HF-001/1.md MSG-11]; Q10 set 60 seconds for a save, mark, or read and 5 minutes for payment [observed: Q10]
 - options:
 
 | option | text | pros | cons |
@@ -279,7 +279,7 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-10
+- targets: PDC-28, R16
 
 ## Q12 — Problem evidence unknown · round 1, 12 of 14
 
@@ -337,16 +337,16 @@ on-behalf-of: Ankit Verma
 ## Q14 — Subscriber notices · round 1, 14 of 14
 
 - question: Should subscriber notices of ready, cancelled, or delivered be cut from this item, left later, or brought in?
-- scenario: Kitchen marks a meal ready or cancelled, and the delivery person marks it delivered. Candidate 1 leaves subscriber notices as discovered surface on open question OPQ-04, default later: the subscriber can read meal state on the plan. Spec would otherwise guess whether the subscriber is told when the meal changes. This question does not block spec if the default stands.
+- scenario: Kitchen marks a meal ready or cancelled, and the delivery person marks it delivered. Candidate 1 leaves subscriber notices as discovered surface, default later: the subscriber can read meal state on the plan. Spec would otherwise guess whether the subscriber is told when the meal changes. This question does not block spec if the default stands.
 - example: Subscriber notices of ready, cancelled, or delivered wait for a later phase. In this phase the subscriber can read meal state on the plan.
 - recommendation: B — The job is receiving booked meals, and the subscriber can already read meal state on the plan. Notices are useful, but the job does not fail without them in this phase. Later keeps the 8-week appetite on plan, book, pay, kitchen, delivery, and admin.
-- rests-on: Open question OPQ-04 asks whether to bring subscriber notices in, cut them, or leave them later, default later: subscriber can read meal state on the plan [observed: docs/prd/INIT-HF-001/1.md OPQ-04]; kitchen staff mark a meal ready or cancelled [observed: docs/prd/INIT-HF-001/1.md REQ-08]; the delivery person marks a meal delivered [observed: docs/prd/INIT-HF-001/1.md REQ-09]
+- rests-on: Subscriber notices were discovered surface on candidate 1, default later [observed: docs/prd/INIT-HF-001/1.md]; kitchen staff mark a meal ready or cancelled [observed: docs/prd/INIT-HF-001/1.md REQ-08]; the delivery person marks a meal delivered [observed: docs/prd/INIT-HF-001/1.md REQ-09]
 - options:
 
 | option | text | pros | cons |
 |---|---|---|---|
 | **A** | Cut: this item does not notify the subscriber; the subscriber reads meal state on the plan | Smallest first phase | The subscriber is not told when kitchen or delivery changes the meal |
-| **B** | Later: subscriber notices wait for a later phase; this phase the subscriber can read meal state on the plan | Matches the open question OPQ-04 default, and the subscriber can still see state | The subscriber must open the plan to learn ready, cancelled, or delivered |
+| **B** | Later: subscriber notices wait for a later phase; this phase the subscriber can read meal state on the plan | Matches the candidate default, and the subscriber can still see state | The subscriber must open the plan to learn ready, cancelled, or delivered |
 | **C** | Bring in: the subscriber is notified when a meal is ready, cancelled, or delivered | The subscriber learns the meal change without opening the plan | Adds a notice surface the outline did not list, inside the 8-week appetite |
 
 - raiser: product-manager
@@ -356,4 +356,4 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 1
 - applies-to: 1
-- targets: OPQ-04
+- targets: PDC-31, R18
