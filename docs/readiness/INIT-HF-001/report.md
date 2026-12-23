@@ -16,11 +16,11 @@ model: grok-4.7
 
 # Readiness — INIT-HF-001
 
-Stage `candidate-1`, round 4. Candidate 1 was last revised at commit d2d463b, before round 3 answers Q15–Q18, and was not revised after round 3. Lint of the candidate still fails `answer-unfolded` for readiness Q15, Q16, Q17, and Q18. Rounds 1, 2, and 3 history is kept. Q4 closed kill assumption ASM-03 refuted. Q5 chose no replacement. Q15 settled OPQ-01: admin presets meals. Q16 is the owner's answer on OPQ-02. Q17 settled OPQ-03 as A. Q18 brought in admin meal create and remove, and meal-plan transfer confirmation on removal. Candidate 1 is handover no. Next step: revise candidate 1.
+Stage `candidate-1`, round 5, at the cap. Candidate 1 was last revised at commit d2d463b, before round 3 answers Q15–Q18, and was not revised after rounds 3 or 4. Lint of the candidate still fails `answer-unfolded` for readiness Q15, Q16, Q17, and Q18. Rounds 1, 2, 3, and 4 history is kept. Q4 closed kill assumption ASM-03 refuted. Q5 chose no replacement. Q15 settled OPQ-01: admin presets meals. Q16 is the owner's answer on OPQ-02. Q17 settled OPQ-03 as A. Q18 brought in admin meal create and remove, and meal-plan transfer confirmation on removal. Round 5 asked Q19, the cap escalation. The owner answered B: extend once. Candidate 1 is handover no. Next step: revise candidate 1.
 
 ## impact
 
-A subscriber starts a repeating plan, books, pays, pauses or skips, sets a diet profile, sets a drop-off, and cancels before the cancel timeline. Kitchen staff mark a booked meal ready or cancelled. A delivery person delivers a ready meal. Admin tracks every order. Payment goes through Razorpay. Round 1 brought in sign-in, drop-off, meal identity, and sharing the meal lifecycle with the subscriber. Round 3 settled who names the meal, sign-in email retention, and brought in admin meal create and remove. The kill line Q4 refuted is still open on the candidate. Q5 still chose no replacement.
+A subscriber starts a repeating plan, books, pays, pauses or skips, sets a diet profile, sets a drop-off, and cancels before the cancel timeline. Kitchen staff mark a booked meal ready or cancelled. A delivery person delivers a ready meal. Admin tracks every order. Payment goes through Razorpay. Round 1 brought in sign-in, drop-off, meal identity, and sharing the meal lifecycle with the subscriber. Round 3 settled who names the meal, sign-in email retention, and brought in admin meal create and remove. The kill line Q4 refuted is still open on the candidate. Q5 still chose no replacement. Round 5 granted one extra round so candidate 1 can be revised.
 
 ## grounding
 
@@ -32,16 +32,17 @@ Catalogue seams only, never as-built:
 
 ## questions
 
-Round 1 asked Q1–Q14. Round 2 asked none. Round 3 asked Q15–Q18. Round 4 asked none: every question is answered, and the candidate was not revised. Settled answers were not asked again. ASM-03 was not re-asked: Q4 already closed it refuted.
+Round 1 asked Q1–Q14. Round 2 asked none. Round 3 asked Q15–Q18. Round 4 asked none: every question is answered, and the candidate was not revised. Round 5 asked Q19, the cap escalation. Settled answers were not asked again. ASM-03 was not re-asked: Q4 already closed it refuted.
 
 Q15 OPQ-01: meals are preset by admin; admin creates meals in the admin portal; new meals are added and existing ones can be removed; on removal the meal plan needs transfer confirmation to a new meal plan by admin.
 Q16 OPQ-02: the owner said this is an engineering decision for the design phase, not a product call.
 Q17 OPQ-03: A — keep sign-in email on the account while the account exists; that actor and admin see it; basis sign-in.
 Q18 R18: C — bring in admin meal create and remove, and meal-plan transfer confirmation on removal.
+Q19 prd-escalation: B — Extend once: grant one more readiness round so candidate 1 can be revised, fold readiness Q15, Q16, Q17 and Q18, and name the admin meal surface.
 
 ## eval
 
-Blind score of candidate 1. Lint of the candidate: FAIL `answer-unfolded` for Q15, Q16, Q17, and Q18. Round 4 re-judges what changed since round 3: the candidate was not revised, and no new answers were given. Rows whose text nobody touched keep last round's verdict.
+Blind score of candidate 1. Lint of the candidate: FAIL `answer-unfolded` for Q15, Q16, Q17, and Q18. Round 5 re-judges what changed since round 4: the candidate was not revised, and the only new answer is Q19, the cap escalation. Rows whose text nobody touched keep last round's verdict. No row that passed last round fails now.
 
 ### Pass 1 — delivery bar
 
@@ -94,9 +95,10 @@ Handover: **no**.
 
 **revise** candidate 1
 
-1. Q18 is an answered root scope-change that applies to candidate 1 and is not yet a decision in it. (candidate 1, rows: R18)
-2. Candidate 1 is handover no: material FAILs on R8, R12, and R18, and lint `answer-unfolded` fails V5. (rows: R8, R12, R18, V5)
-3. Q18 brought in admin meal create and remove; the candidate does not name that discovered surface. (candidate 1, rows: R12, R18)
+1. Q19 chose extend once, so the cap grants one more round and candidate 1 is revised. (candidate 1, rows: R8, R12, R18, V5)
+2. Q18 is an answered root scope-change that applies to candidate 1 and is not yet a decision in it. (candidate 1, rows: R18)
+3. Candidate 1 is handover no: material FAILs on R8, R12, and R18, and lint `answer-unfolded` fails V5. (rows: R8, R12, R18, V5)
+4. Q18 brought in admin meal create and remove; the candidate does not name that discovered surface. (candidate 1, rows: R12, R18)
 
 ## manifest
 
@@ -104,7 +106,7 @@ Handover: **no**.
 {
   "id": "INIT-HF-001",
   "stage": "candidate-1",
-  "round": 4,
+  "round": 5,
   "history": [
     {
       "round": 1,
@@ -126,11 +128,23 @@ Handover: **no**.
       "failed": ["R8", "R12", "R18", "V5"],
       "candidate": 1,
       "consistency": false
+    },
+    {
+      "round": 4,
+      "action": "revise",
+      "failed": ["R8", "R12", "R18", "V5"],
+      "candidate": 1,
+      "consistency": false
     }
   ],
-  "escalation": null,
+  "escalation": {
+    "q": "Q19",
+    "choice": "extend",
+    "why": "The owner granted one more readiness round so candidate 1 can be revised, fold readiness Q15, Q16, Q17 and Q18, and name the admin meal surface.",
+    "extra_rounds": 1
+  },
   "consistency": false,
-  "context_gaps": {"1": 0, "2": 0, "3": 0, "4": 0},
+  "context_gaps": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0},
   "judge": {
     "mode": "sub-agent",
     "brief": "Run /run-readiness INIT-HF-001 in the repo at /Users/ankitverma/Development/experiments/test-apps/healthy-foods-meta. Read only the files your read scope allows; you have no other context."
@@ -239,9 +253,10 @@ Handover: **no**.
     "action": "revise",
     "n": 1,
     "reasons": [
-      {"id": "1", "text": "Q18 is an answered root scope-change that applies to candidate 1 and is not yet a decision in it.", "candidate": 1, "rows": ["R18"]},
-      {"id": "2", "text": "Candidate 1 is handover no: material FAILs on R8, R12, and R18, and lint answer-unfolded fails V5.", "candidate": 1, "rows": ["R8", "R12", "R18", "V5"]},
-      {"id": "3", "text": "Q18 brought in admin meal create and remove; the candidate does not name that discovered surface.", "candidate": 1, "rows": ["R12", "R18"]}
+      {"id": "1", "text": "Q19 chose extend once, so the cap grants one more round and candidate 1 is revised.", "candidate": 1, "rows": ["R8", "R12", "R18", "V5"]},
+      {"id": "2", "text": "Q18 is an answered root scope-change that applies to candidate 1 and is not yet a decision in it.", "candidate": 1, "rows": ["R18"]},
+      {"id": "3", "text": "Candidate 1 is handover no: material FAILs on R8, R12, and R18, and lint answer-unfolded fails V5.", "candidate": 1, "rows": ["R8", "R12", "R18", "V5"]},
+      {"id": "4", "text": "Q18 brought in admin meal create and remove; the candidate does not name that discovered surface.", "candidate": 1, "rows": ["R12", "R18"]}
     ]
   },
   "handoff": {"stage": "run-readiness", "outcome": "findings"}

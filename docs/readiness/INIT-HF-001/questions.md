@@ -453,3 +453,28 @@ on-behalf-of: Ankit Verma
 - round: 3
 - applies-to: 1
 - targets: R18
+
+## Q19 — Readiness loop at the cap · round 5, 1 of 1
+
+- question: How should work item INIT-HF-001 leave the candidate-1 readiness loop now that round 5 is at the cap and candidate 1 is still handover no?
+- scenario: Candidate 1 was last revised at commit d2d463b and was not revised after rounds 3 or 4. Round 4 still found material FAIL on row R8 (assumption ASM-03 stays open after readiness Q4 closed it refuted), row R12 and row R18 (readiness Q18 brought in admin meal create and remove, which the candidate does not name), and lint FAIL on row V5 (readiness Q15, Q16, Q17 and Q18 are answered and not folded). The facts would send the loop round again. The contract cap is 5 rounds, so this round asks the owner how to leave the loop. Only the product-manager answers this question, in person.
+- example: Round 5 is at the readiness cap. Candidate 1 is handover no: row R8, row R12, row R18 and row V5 still fail. The owner chooses upstream: reshape the outline, because kill assumption ASM-03 was closed refuted and readiness Q5 chose no replacement.
+- recommendation: C — Row R8 has failed in rounds 1, 2, 3 and 4, readiness Q4 closed kill assumption ASM-03 refuted, and readiness Q5 already chose no replacement and reshape. Accept with a scope cut cannot close that refuted kill, and extend would spend the one extra round on a candidate that was not revised after rounds 3 or 4.
+- rests-on: Candidate 1 is handover no with material FAIL on row R8, row R12 and row R18 and lint FAIL on row V5 [observed: docs/readiness/INIT-HF-001/report.md]; candidate 1 was last revised at commit d2d463b and was not revised after rounds 3 or 4 [observed: docs/prd/INIT-HF-001/1.md]; readiness Q4 closed assumption ASM-03 refuted [observed: docs/readiness/INIT-HF-001/questions.md]; readiness Q5 chose no replacement this round and reshape the outline [observed: docs/readiness/INIT-HF-001/questions.md]; lint of candidate 1 still fails answer-unfolded for readiness Q15, Q16, Q17 and Q18 [observed: docs/prd/INIT-HF-001/1.md]; row R8 failed in rounds 1, 2, 3 and 4 [observed: docs/readiness/INIT-HF-001/report.md]; the readiness loop cap is 5 rounds [observed: prayog-skills/delivery-contract.yaml]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Accept: keep this phase as the capabilities whose rows already pass, and move what is not ready to the Later list as a scope-change. Record each failing row as an accepted risk: row R8 because assumption ASM-03 is still open after readiness Q4 closed it refuted, row R12 and row R18 because admin meal create and remove from readiness Q18 is not named on the candidate, and row V5 because readiness Q15, Q16, Q17 and Q18 are not folded. The paper goes on with those risks named | The loop ends, and the gate sees every accepted risk | A refuted kill and unfolded answers stay on the paper, and a scope cut does not close assumption ASM-03 |
+| **B** | Extend once: grant one more readiness round so candidate 1 can be revised, fold readiness Q15, Q16, Q17 and Q18, and name the admin meal surface | One more author round can fold the settled answers and the discovered surface | Row R8 has failed in rounds 1, 2, 3 and 4, the candidate was not revised after rounds 3 or 4, and one more round still cannot carry a refuted kill without a replacement |
+| **C** | Upstream: reshape the outline. Readiness Q4 closed kill assumption ASM-03 refuted, readiness Q5 chose no replacement, and row R8 has failed in four rounds | The outline can set a new kill, shape or delivery line with the refutation in view, which readiness Q5 already chose | This candidate stops, and later readiness waits on a new outline |
+| **D** | Stop: this item cannot be done as scoped. The product-manager may split it | Ends the loop with a named reason | The job of repeating booked meals stays undone, and a split is extra triage |
+
+- raiser: product-manager
+- blocks: true
+- kind: prd-escalation
+- answer: B — Extend once: grant one more readiness round so candidate 1 can be revised, fold readiness Q15, Q16, Q17 and Q18, and name the admin meal surface
+- answered-by: owner
+- round: 5
+- applies-to: 1
+- targets: R8, R12, R18, V5
