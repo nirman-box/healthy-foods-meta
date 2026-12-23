@@ -10,7 +10,7 @@ act: author
 actor: cursor-agent
 actor-type: agent
 on-behalf-of: ankitv89
-contributors: none
+contributors: ankit verma
 model: grok-4.7
 ---
 
