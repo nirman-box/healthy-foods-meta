@@ -16,7 +16,7 @@ model: grok-4.7
 
 # Readiness — INIT-HF-001
 
-Stage `candidate-1`, round 3. Candidate 1 was revised after round 2. Lint of the candidate now fails `answer-unfolded` for readiness Q15, Q16, Q17, and Q18. Rounds 1 and 2 history is kept. Q4 closed kill assumption ASM-03 refuted. Q5 chose no replacement. Q15 settled OPQ-01: admin presets meals. Q16 is the owner's answer on OPQ-02. Q17 settled OPQ-03 as A. Q18 brought in admin meal create and remove, and meal-plan transfer confirmation on removal. Candidate 1 is handover no. Next step: revise candidate 1.
+Stage `candidate-1`, round 4. Candidate 1 was last revised at commit d2d463b, before round 3 answers Q15–Q18, and was not revised after round 3. Lint of the candidate still fails `answer-unfolded` for readiness Q15, Q16, Q17, and Q18. Rounds 1, 2, and 3 history is kept. Q4 closed kill assumption ASM-03 refuted. Q5 chose no replacement. Q15 settled OPQ-01: admin presets meals. Q16 is the owner's answer on OPQ-02. Q17 settled OPQ-03 as A. Q18 brought in admin meal create and remove, and meal-plan transfer confirmation on removal. Candidate 1 is handover no. Next step: revise candidate 1.
 
 ## impact
 
@@ -32,7 +32,7 @@ Catalogue seams only, never as-built:
 
 ## questions
 
-Round 1 asked Q1–Q14. Round 2 asked none. Round 3 asked Q15–Q18. Settled answers were not asked again. ASM-03 was not re-asked: Q4 already closed it refuted.
+Round 1 asked Q1–Q14. Round 2 asked none. Round 3 asked Q15–Q18. Round 4 asked none: every question is answered, and the candidate was not revised. Settled answers were not asked again. ASM-03 was not re-asked: Q4 already closed it refuted.
 
 Q15 OPQ-01: meals are preset by admin; admin creates meals in the admin portal; new meals are added and existing ones can be removed; on removal the meal plan needs transfer confirmation to a new meal plan by admin.
 Q16 OPQ-02: the owner said this is an engineering decision for the design phase, not a product call.
@@ -41,7 +41,7 @@ Q18 R18: C — bring in admin meal create and remove, and meal-plan transfer con
 
 ## eval
 
-Blind score of candidate 1 after the round 2 revise. Lint of the candidate: FAIL `answer-unfolded` for Q15, Q16, Q17, and Q18. Round 3 re-judges ids the revise touched and what Q15–Q18 decide. Rows whose text nobody touched keep last round's verdict.
+Blind score of candidate 1. Lint of the candidate: FAIL `answer-unfolded` for Q15, Q16, Q17, and Q18. Round 4 re-judges what changed since round 3: the candidate was not revised, and no new answers were given. Rows whose text nobody touched keep last round's verdict.
 
 ### Pass 1 — delivery bar
 
@@ -104,7 +104,7 @@ Handover: **no**.
 {
   "id": "INIT-HF-001",
   "stage": "candidate-1",
-  "round": 3,
+  "round": 4,
   "history": [
     {
       "round": 1,
@@ -119,15 +119,18 @@ Handover: **no**.
       "failed": ["R7a", "R7b", "R8", "R9", "R11", "R16", "V1", "V3", "V5", "H1"],
       "candidate": 1,
       "consistency": false
+    },
+    {
+      "round": 3,
+      "action": "revise",
+      "failed": ["R8", "R12", "R18", "V5"],
+      "candidate": 1,
+      "consistency": false
     }
   ],
   "escalation": null,
   "consistency": false,
-  "context_gaps": {"1": 0, "2": 0, "3": 0},
-  "regressions": [
-    {"row": "R12", "changed": ["Q15", "Q18"]},
-    {"row": "R18", "changed": ["Q15", "Q18"]}
-  ],
+  "context_gaps": {"1": 0, "2": 0, "3": 0, "4": 0},
   "judge": {
     "mode": "sub-agent",
     "brief": "Run /run-readiness INIT-HF-001 in the repo at /Users/ankitverma/Development/experiments/test-apps/healthy-foods-meta. Read only the files your read scope allows; you have no other context."
@@ -149,7 +152,6 @@ Handover: **no**.
     "prayog-skills/references/decision-packet.md",
     "prayog-skills/references/escalation.md",
     "prayog-skills/references/ids.md",
-    "prayog-skills/references/judge-context.md",
     "prayog-skills/references/manifest-core.md",
     "prayog-skills/references/next-step.md",
     "prayog-skills/references/objective.md",
