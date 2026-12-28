@@ -380,7 +380,7 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 3
 - applies-to: 1
-- targets: OPQ-01
+- targets: PDC-36
 
 ## Q16 — Sign-in email and password · round 3, 2 of 4
 
@@ -404,7 +404,7 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 3
 - applies-to: 1
-- targets: OPQ-02
+- targets: PDC-37
 
 ## Q17 — Sign-in email retention · round 3, 3 of 4
 
@@ -428,7 +428,7 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 3
 - applies-to: 1
-- targets: OPQ-03
+- targets: PDC-38
 
 ## Q18 — Admin meal create and remove · round 3, 4 of 4
 
@@ -478,3 +478,76 @@ on-behalf-of: Ankit Verma
 - round: 5
 - applies-to: 1
 - targets: R8, R12, R18, V5
+
+## Q20 — Admin-created meal retention · round 6, 1 of 2
+
+- question: Where are admin-created meals kept, who can see them, how long are they kept, and on what basis?
+- scenario: Admin creates a meal (requirement REQ-52: admin creates a meal and sees the meal they created). The subscriber books a meal admin created (requirement REQ-03: a subscriber books a meal admin created for a slot). Kitchen staff see that meal and the slot (requirement REQ-38: kitchen staff open a booked meal and see the meal admin created and the slot). Open question OPQ-04 (open question: where admin-created meals are kept, who sees them, how long, and on what basis) is still open. Spec would otherwise guess the hold, the viewers, and the basis.
+- example: Admin-created meals are kept while the meal exists. Admin, the subscriber who books, and kitchen staff see them. Basis: meal fulfilment.
+- recommendation: A — Open question OPQ-04's default already names the hold, the viewers who book and prepare the meal, and meal fulfilment as the basis. Keeping a removed meal forever would fight admin meal remove, which readiness Q18 brought in.
+- rests-on: Open question OPQ-04 default is kept while the meal exists, seen by admin, the subscriber who books, and kitchen staff, basis meal fulfilment [observed: docs/prd/INIT-HF-001/1.md OPQ-04]; admin creates meals and can remove them [observed: docs/prd/INIT-HF-001/1.md REQ-52, REQ-53]; readiness Q8 said do not delete meal booking records [observed: docs/readiness/INIT-HF-001/questions.md Q8]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Keep admin-created meals while the meal exists. Admin, the subscriber who books, and kitchen staff see them. Basis: meal fulfilment | Matches open question OPQ-04's default, and the actors who already see the meal can keep seeing it | A removed meal drops from the list, so a later audit of that meal name is gone |
+| **B** | Keep admin-created meals and never delete them. Admin, the subscriber who books, and kitchen staff see them. Basis: meal fulfilment | Matches readiness Q8: records are not deleted | A removed meal stays after admin removed it |
+| **C** | Keep admin-created meals while the meal exists. Admin only sees them. Basis: meal fulfilment | Fewest viewers | The subscriber cannot see the meal they book, and kitchen staff cannot see the meal they prepare |
+
+- raiser: product-manager
+- blocks: true
+- kind: data-flow
+- answer: A — Keep admin-created meals while the meal exists. Admin, the subscriber who books, and kitchen staff see them. Basis: meal fulfilment
+- answered-by: owner
+- round: 6
+- applies-to: 1
+- targets: OPQ-04
+
+## Q21 — Admin-created meal name · round 6, 2 of 2
+
+- question: How is an admin-created meal name made safe on work item INIT-HF-001?
+- scenario: Admin creates a meal (requirement REQ-52: admin creates a meal and sees the meal they created). The subscriber books that meal (requirement REQ-03: a subscriber books a meal admin created for a slot). Kitchen staff see the meal and the slot (requirement REQ-38: kitchen staff open a booked meal and see the meal admin created and the slot). Open question OPQ-05 (open question: how an admin-created meal name is made safe) is still open. Spec would otherwise guess what is rejected when a meal name is stored and shown.
+- example: An admin-created meal name is rejected when it is empty or over-long.
+- recommendation: A — Open question OPQ-05's default already rejects empty or over-long meal names. Storing a name as entered would leave the subscriber and kitchen staff with a name the product did not check.
+- rests-on: Open question OPQ-05 default is reject empty or over-long meal names [observed: docs/prd/INIT-HF-001/1.md OPQ-05]; admin-created meal name handling waits on open question OPQ-05 [observed: docs/prd/INIT-HF-001/1.md nfr]; diet profile, kitchen mark, and delivery mark reject empty or over-long values [observed: docs/prd/INIT-HF-001/1.md PDC-26]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Reject empty or over-long admin-created meal names | Matches open question OPQ-05's default, and matches the length check already used for diet profile, kitchen marks, and delivery marks | Admin must correct an empty or over-long name before the meal is created |
+| **B** | Store the admin-created meal name as entered, including empty or over-long | Admin can create a meal without a length check | An empty or over-long name can be stored and shown to the subscriber and kitchen staff |
+| **C** | Reject empty admin-created meal names. An over-long name is stored as entered | A meal always has a name | An over-long name can still be shown to the subscriber and kitchen staff |
+
+- raiser: product-manager
+- blocks: true
+- kind: user-visible
+- answer: name should be less than 32 chars and greater than 5
+- answered-by: owner
+- round: 6
+- applies-to: 1
+- targets: OPQ-05
+
+## Q22 — Readiness loop at the extra round · round 6, 3 of 3
+
+- question: How should work item INIT-HF-001 leave the candidate-1 readiness loop now that round 6 is the extra round and candidate 1 is still handover no?
+- scenario: Candidate 1 was revised at commit 5a474e4 and folded readiness Q15, Q16, Q17, and Q18. Round 6 answered Q20 and Q21. Candidate 1 is still handover no: row R8 fails because assumption ASM-03 (assumption: undelivered booked meals stay at or below 30% in the 8 weeks from first release) stays open after readiness Q4 closed it refuted, row R7a fails because sign-in email and password handling is only an engineering decision, and candidate 1 still leaves open question OPQ-04 (open question: where admin-created meals are kept, who sees them, how long, and on what basis) and open question OPQ-05 (open question: how an admin-created meal name is made safe) open after those answers. The facts would send the loop round again. The extra round is spent, so this round asks the owner how to leave the loop. Only the product-manager answers this question, in person.
+- example: Round 6 is the extra readiness round. Candidate 1 is handover no: row R8, row R7a, and unfolded Q20 and Q21 still stand. The owner chooses upstream: reshape the outline, because kill assumption ASM-03 was closed refuted and readiness Q5 chose no replacement.
+- recommendation: C — Row R8 has failed in rounds 1 through 6, readiness Q4 closed kill assumption ASM-03 refuted, and readiness Q5 already chose no replacement and reshape. Accept cannot close that refuted kill, and extend was already used at readiness Q19.
+- rests-on: Candidate 1 is handover no with material FAIL on row R8 and row R7a [observed: docs/prd/INIT-HF-001/1.md]; readiness Q4 closed assumption ASM-03 refuted [observed: docs/readiness/INIT-HF-001/questions.md]; readiness Q5 chose no replacement this round and reshape the outline [observed: docs/readiness/INIT-HF-001/questions.md]; readiness Q19 already granted one extra round [observed: docs/readiness/INIT-HF-001/questions.md]; candidate 1 still leaves OPQ-04 and OPQ-05 open after readiness Q20 and Q21 [observed: docs/prd/INIT-HF-001/1.md]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Accept: keep this phase as the capabilities whose rows already pass, and move what is not ready to the Later list as a scope-change. Record each failing row as an accepted risk: row R8 because assumption ASM-03 is still open after readiness Q4 closed it refuted, row R7a because sign-in email and password handling is only an engineering decision, and row V5 because readiness Q20 and Q21 are not folded. The paper goes on with those risks named | The loop ends, and the gate sees every accepted risk | A refuted kill and unfolded answers stay on the paper, and a scope cut does not close assumption ASM-03 |
+| **B** | Extend: grant another readiness round so candidate 1 can be revised | Another author round could fold Q20 and Q21 | The loop was already extended once at readiness Q19, and a second extension is not allowed |
+| **C** | Upstream: reshape the outline. Readiness Q4 closed kill assumption ASM-03 refuted, readiness Q5 chose no replacement, and row R8 has failed across these rounds | The outline can set a new kill, shape, or delivery line with the refutation in view, which readiness Q5 already chose | This candidate stops, and later readiness waits on a new outline |
+| **D** | Stop: this item cannot be done as scoped. The product-manager may split it | Ends the loop with a named reason | The job of repeating booked meals stays undone, and a split is extra triage |
+
+- raiser: product-manager
+- blocks: true
+- kind: prd-escalation
+- answer: C — Upstream: reshape the outline. Readiness Q4 closed kill assumption ASM-03 refuted, readiness Q5 chose no replacement, and row R8 has failed across these rounds
+- answered-by: owner
+- round: 6
+- applies-to: 1
+- targets: R7a, R8, V5
