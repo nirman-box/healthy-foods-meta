@@ -16,7 +16,7 @@ model: grok-4.7
 
 # Readiness — INIT-HF-001
 
-Stage `candidate-1`, round 2 of the pass after the outline reshape and the completed Delphi. Candidate 1 was revised at commit ad451b9. Round 1 of this stage found material FAIL on R7a (sign-in email and password handling was only an engineering decision) and R8 (kill assumption ASM-03 stayed open). This round re-judges the ids the revise touched: ASM-03 is now accepted-risk as a release bet, and sign-in email and password now have product handling. R7a and R8 pass. Candidate 1 is still handover no: V4 fails because the summary still says PDC-37 is an engineering decision for design, while nfr Security, the untrusted-input handling, and the PDC-37 chosen text now reject empty email or email without @ and never show a password. No new blocking question is required; the author can make the summary agree. Next step: revise.
+Stage `candidate-1`, round 3 of the pass after the outline reshape and the completed Delphi. Candidate 1 was revised at commit 4c3b177. Round 2 of this stage found Critical FAIL on V4: the summary still said PDC-37 was an engineering decision for design. This round re-judges the ids the revise touched. The summary now states the product handling: sign-in email is rejected when empty or missing @, and a password is never shown. V4 passes. Candidate 1 is handover yes. Next step: handover.
 
 ## impact
 
@@ -32,11 +32,11 @@ Catalogue seams only, never as-built:
 
 ## questions
 
-The questions log keeps Q1–Q22. Settled answers were not asked again. This round asked nothing: R7a and R8 now pass on the revised paper, and the remaining V4 FAIL is a summary that still names the old PDC-37 handling. That is an author consistency fix, not a PM decision. No answer was invented.
+The questions log keeps Q1–Q22. Settled answers were not asked again. This round asked nothing: V4 now passes on the revised summary, and no open question, open assumption, or pending owner decision remains. Acting answers on outline Q38 and Delphi Q1–Q5 wait in the decision packet for the owner. No answer was invented.
 
 ## eval
 
-Re-score of candidate 1 after the revise at ad451b9. Lint of the candidate: PASS. Rows whose text the revise did not touch keep round 1's verdict. Re-judged: R7, R7a, R8, R16, V4, V5, H1, and the H1 items for sign-in email, sign-in password, and ASM-03.
+Re-score of candidate 1 after the revise at 4c3b177. Lint of the candidate: PASS. Rows whose text the revise did not touch keep round 2's verdict. Re-judged: V4, and the H1 items for sign-in email and sign-in password, because the summary is the prose those items now have to agree with.
 
 ### Pass 1 — delivery bar
 
@@ -72,26 +72,26 @@ Material FAIL count: 0.
 | V1 | PASS | none | REQ-52 Admin sees the meal they created. REQ-37 the delivery person sees that same address and pin and can reach the drop-off. |
 | V2 | PASS | none | Adjacent live PRDs: none. `docs/prd/` holds no live PRD. |
 | V3 | PASS | none | REQ-51 Some booked, cancelled, or delivered counts are missing — the partial-path condition names the missing counts. REQ-02 The subscriber sees the plan paused. |
-| V4 | FAIL | critical | Summary: sign-in email and password handling is an engineering decision for design (PDC-37: sign-in email and password handling is an engineering decision for design). PDC-37 chosen: Reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message. nfr: Sign-in email is rejected when empty or missing @; a password is never shown. |
+| V4 | PASS | none | Summary: sign-in email is rejected when empty or missing @ and a password is never shown (PDC-37: reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message). PDC-37 chosen: Reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message. nfr: Sign-in email is rejected when empty or missing @; a password is never shown. |
 | V5 | PASS | none | lint prd PASS. Open questions: none. REQ-52 Admin creates a meal. |
 
-Critical count: 1 (V4).
+Critical count: 0.
 
 ### Pass 3 — honesty
 
 | ID | Verdict | Severity | Quote |
 |---|---|---|---|
-| H1 | PASS | none | Untrusted input sign-in email handling reject an empty value or a value with no @ matches nfr Sign-in email is rejected when empty or missing @. Untrusted input sign-in password handling never show the password matches nfr a password is never shown. ASM-03 status accepted-risk matches the assumptions table. |
+| H1 | PASS | none | Summary PDC-37: reject empty email or email without @; never show a password. Untrusted input sign-in email handling reject an empty value or a value with no @ matches nfr Sign-in email is rejected when empty or missing @. Untrusted input sign-in password handling never show the password matches nfr a password is never shown. ASM-03 status accepted-risk matches the assumptions table. |
 
-Handover: **no**.
+Handover: **yes**.
 
 ### Recommendation
 
-**revise**
+**handover**
 
-1. Candidate 1 is handover no: V4 fails because the summary still says PDC-37 is an engineering decision for design, while nfr Security and the PDC-37 chosen text now reject empty email or email without @ and never show a password. (candidate 1, rows: V4)
-2. R7a now passes: sign-in email is rejected when empty or missing @, and a password is never shown. (candidate 1, rows: R7a)
-3. R8 now passes: kill assumption ASM-03 is accepted-risk as a release bet, with the meal booking record as the signal that shows it false. (candidate 1, rows: R8)
+1. Candidate 1 is handover yes: V4 passes because the summary now states PDC-37 product handling, matching nfr Security and the PDC-37 chosen text. (candidate 1, rows: V4)
+2. Material FAIL count is 0 and Critical count is 0, and lint of the candidate is PASS. (candidate 1)
+3. No open question, open assumption, or pending owner decision remains on candidate 1. (candidate 1, rows: R8, R9)
 
 ## manifest
 
@@ -99,7 +99,7 @@ Handover: **no**.
 {
   "id": "INIT-HF-001",
   "stage": "candidate-1",
-  "round": 2,
+  "round": 3,
   "history": [
     {
       "round": 1,
@@ -107,11 +107,18 @@ Handover: **no**.
       "failed": ["R7a", "R8"],
       "candidate": 1,
       "consistency": false
+    },
+    {
+      "round": 2,
+      "action": "revise",
+      "failed": ["V4"],
+      "candidate": 1,
+      "consistency": false
     }
   ],
   "escalation": null,
   "consistency": false,
-  "context_gaps": {"1": 0, "2": 0},
+  "context_gaps": {"1": 0, "2": 0, "3": 0},
   "judge": {
     "mode": "sub-agent",
     "brief": "Run /run-readiness INIT-HF-001 in the repo at /home/ubuntu/hf/healthy-foods-meta. Read only the files your read scope allows; you have no other context."
@@ -144,9 +151,9 @@ Handover: **no**.
     "prayog-skills/references/stop.md"
   ],
   "sources": [
-    {"artifact": "prd-candidate", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001/1.md", "commit": "ad451b96c93205e8b6d81f332a21a900f0025108", "status": "unsigned"},
+    {"artifact": "prd-candidate", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001/1.md", "commit": "4c3b1773d1e54379c7e3166fdd3a6cd8f5027a03", "status": "unsigned"},
     {"artifact": "outline", "repo": "nirman-box/healthy-foods-meta", "path": "docs/outline/INIT-HF-001.md", "commit": "f8b969ea06192eaa1c046f1b67417068066647eb", "status": "unsigned"},
-    {"artifact": "prd", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001.md", "commit": "ad451b96c93205e8b6d81f332a21a900f0025108", "status": "missing"},
+    {"artifact": "prd", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001.md", "commit": "4c3b1773d1e54379c7e3166fdd3a6cd8f5027a03", "status": "missing"},
     {"artifact": "delphi-summary", "repo": "nirman-box/healthy-foods-meta", "path": "docs/delphi/INIT-HF-001.md", "commit": "7ff659e9c29e9e475248f0fdaace4cf77c15674c", "status": "unsigned"}
   ],
   "callouts": [
@@ -158,7 +165,7 @@ Handover: **no**.
   "candidates": [
     {
       "n": 1,
-      "handover": "no",
+      "handover": "yes",
       "rows": {
         "R1": {"verdict": "PASS", "quote": "Job: a person who wants healthy meals on a repeating plan gets those meals without arranging each one (PDC-01: job is repeating healthy meals; evidence none; workaround cook, buy, or order one at a time). Budget: 8 weeks (PDC-06: appetite is 8 weeks)."},
         "R2": {"verdict": "PASS", "quote": "CAP-06 Count booked versus delivered, keep records, let admin create and remove meals, and let admin track orders, payments, and users; every REQ cites a CAP."},
@@ -183,9 +190,9 @@ Handover: **no**.
         "V1": {"verdict": "PASS", "severity": "none", "quote": "REQ-52 Admin sees the meal they created. REQ-37 the delivery person sees that same address and pin and can reach the drop-off."},
         "V2": {"verdict": "PASS", "severity": "none", "quote": "Adjacent live PRDs: none."},
         "V3": {"verdict": "PASS", "severity": "none", "quote": "REQ-51 Some booked, cancelled, or delivered counts are missing — the partial-path condition names the missing counts."},
-        "V4": {"verdict": "FAIL", "severity": "critical", "quote": "Summary: sign-in email and password handling is an engineering decision for design (PDC-37: sign-in email and password handling is an engineering decision for design). PDC-37 chosen: Reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message. nfr: Sign-in email is rejected when empty or missing @; a password is never shown."},
+        "V4": {"verdict": "PASS", "severity": "none", "quote": "Summary: sign-in email is rejected when empty or missing @ and a password is never shown (PDC-37: reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message). PDC-37 chosen: Reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message. nfr: Sign-in email is rejected when empty or missing @; a password is never shown."},
         "V5": {"verdict": "PASS", "severity": "none", "quote": "lint prd PASS. Open questions: none."},
-        "H1": {"verdict": "PASS", "severity": "none", "quote": "Untrusted input sign-in email handling reject an empty value or a value with no @ matches nfr Sign-in email is rejected when empty or missing @. ASM-03 status accepted-risk matches the assumptions table."}
+        "H1": {"verdict": "PASS", "severity": "none", "quote": "Summary PDC-37: reject empty email or email without @; never show a password. Untrusted input sign-in email handling reject an empty value or a value with no @ matches nfr Sign-in email is rejected when empty or missing @. ASM-03 status accepted-risk matches the assumptions table."}
       },
       "adjacent_checks": [],
       "exposure_checks": [
@@ -224,18 +231,14 @@ Handover: **no**.
       "pending_decisions": []
     }
   ],
-  "regressions": [
-    {"row": "V4", "changed": ["PDC-37"]}
-  ],
   "recommend": {
-    "action": "revise",
-    "n": 1,
+    "action": "handover",
     "reasons": [
-      {"id": "1", "text": "Candidate 1 is handover no: V4 fails because the summary still says PDC-37 is an engineering decision for design, while nfr Security and the PDC-37 chosen text now reject empty email or email without @ and never show a password.", "candidate": 1, "rows": ["V4"]},
-      {"id": "2", "text": "R7a now passes: sign-in email is rejected when empty or missing @, and a password is never shown.", "candidate": 1, "rows": ["R7a"]},
-      {"id": "3", "text": "R8 now passes: kill assumption ASM-03 is accepted-risk as a release bet, with the meal booking record as the signal that shows it false.", "candidate": 1, "rows": ["R8"]}
+      {"id": "1", "text": "Candidate 1 is handover yes: V4 passes because the summary now states PDC-37 product handling, matching nfr Security and the PDC-37 chosen text.", "candidate": 1, "rows": ["V4"]},
+      {"id": "2", "text": "Material FAIL count is 0 and Critical count is 0, and lint of the candidate is PASS.", "candidate": 1},
+      {"id": "3", "text": "No open question, open assumption, or pending owner decision remains on candidate 1.", "candidate": 1, "rows": ["R8", "R9"]}
     ]
   },
-  "handoff": {"stage": "run-readiness", "outcome": "findings"}
+  "handoff": {"stage": "run-readiness", "outcome": "pass"}
 }
 ```
