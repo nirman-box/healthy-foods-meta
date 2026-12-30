@@ -551,3 +551,26 @@ on-behalf-of: Ankit Verma
 - round: 6
 - applies-to: 1
 - targets: R7a, R8, V5
+
+## Q23 — Which candidate to promote · round 7, 1 of 1
+
+- question: Which candidate for work item INIT-HF-001 do you promote?
+- scenario: Readiness handed candidate 1 over, and candidate 2 is the red team's no-rival record, so there is one candidate. The evaluation recommends candidate 1. Only the product-manager's answer promotes.
+- example: Promote candidate 1. It is the only candidate readiness handed over, and it meets the outline objective.
+- recommendation: A — Candidate 1 is the only candidate, readiness handed it over, and it meets the outline objective. Candidate 2 is a no-rival record, so there is no other candidate to promote.
+- rests-on: Candidate 1 is handover yes [observed: docs/readiness/INIT-HF-001/report.md]; candidate 2 is a no-rival record [observed: docs/prd/INIT-HF-001/2.md]; candidate 1 carries the outline objective, including objective line OBJ-01, objective line OBJ-02, and objective line OBJ-03 [observed: docs/prd/INIT-HF-001/1.md]; the evaluation recommends candidate 1 [observed: docs/readiness/INIT-HF-001/evaluation.md]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Promote candidate 1: the subscriber-kitchen-delivery-admin shape that meets the outline objective | Candidate 1 is handover yes, meets the must-hold lines and first-release must items, and is the only candidate | Assumption ASM-03 stays a release bet with evidence none |
+| **B** | Do not promote candidate 1; send it back for revision | Another author pass can change the candidate before a live PRD exists | Readiness already handed candidate 1 over, and there is no rival shape to promote instead |
+
+- raiser: product-manager
+- blocks: true
+- kind: promote
+- answer: promote candidate 1
+- answered-by: acting
+- round: 7
+- applies-to: 1
+- targets: E1
