@@ -501,7 +501,7 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 6
 - applies-to: 1
-- targets: OPQ-04
+- targets: PDC-42
 
 ## Q21 — Admin-created meal name · round 6, 2 of 2
 
@@ -525,7 +525,7 @@ on-behalf-of: Ankit Verma
 - answered-by: owner
 - round: 6
 - applies-to: 1
-- targets: OPQ-05
+- targets: PDC-43
 
 ## Q22 — Readiness loop at the extra round · round 6, 3 of 3
 
