@@ -16,11 +16,11 @@ model: grok-4.7
 
 # Readiness — INIT-HF-001
 
-Stage `candidate-1`, round 3 of the pass after the outline reshape and the completed Delphi. Candidate 1 was revised at commit 4c3b177. Round 2 of this stage found Critical FAIL on V4: the summary still said PDC-37 was an engineering decision for design. This round re-judges the ids the revise touched. The summary now states the product handling: sign-in email is rejected when empty or missing @, and a password is never shown. V4 passes. Candidate 1 is handover yes. Next step: handover.
+Stage `promoted`, round 1. The live PRD `docs/prd/INIT-HF-001.md` is judged after promote of candidate 1 and after the owner resolved the decision packet. Candidates stay on disk and are not judged. Lint of the live PRD: PASS. The promoted PRD matches candidate 1 except promote metadata (PDC-73, `promote`, `review`). Packet Q1 is a root scope-change: the provisional answer moved pause, skip, and custom diet profiles to a later phase; the owner answered A, keep this phase as scoped, including scope item SCP-05 and scope item SCP-06. A changed root on the promoted PRD is major. The rows are handover yes. Next step: reshape.
 
 ## impact
 
-A subscriber starts a repeating plan, books a meal admin created, pays, pauses or skips, sets a diet profile, sets a drop-off, and cancels before the cancel timeline. Kitchen staff mark a booked meal ready or cancelled. A delivery person delivers a ready meal. Admin tracks every order and creates or removes meals. Payment goes through Razorpay. The reshaped kill is 90% or fewer booked meals delivered in 8 weeks. Delphi Q5 set the booked, delivered, future-slot, and cancelled-meal count rules. Admin-created meals stay while the meal exists. Meal names are greater than 5 and less than 32 characters. Sign-in email is rejected when empty or missing @; a password is never shown.
+A subscriber starts a repeating plan, books a meal admin created, pays, pauses or skips, sets a diet profile, sets a drop-off, and cancels before the cancel timeline. Kitchen staff mark a booked meal ready or cancelled. A delivery person delivers a ready meal. Admin tracks every order and creates or removes meals. Payment goes through Razorpay. The kill is 90% or fewer booked meals delivered in 8 weeks. Count rules keep cancelled meals in the booked count, count a late handover as delivered, and leave future slots out until they pass. Admin-created meals stay while the meal exists. Meal names are greater than 5 and less than 32 characters. Sign-in email is rejected when empty or missing @; a password is never shown.
 
 ## grounding
 
@@ -32,11 +32,11 @@ Catalogue seams only, never as-built:
 
 ## questions
 
-The questions log keeps Q1–Q22. Settled answers were not asked again. This round asked nothing: V4 now passes on the revised summary, and no open question, open assumption, or pending owner decision remains. Acting answers on outline Q38 and Delphi Q1–Q5 wait in the decision packet for the owner. No answer was invented.
+The questions log keeps Q1–Q23. Settled answers were not asked again. This round asked nothing: the live PRD has no open question, no open assumption, and no pending owner decision. The owner resolved the decision packet. Packet Q1 changed a root: provisional B moved pause, skip, and custom diet profiles later; the owner chose A, keep this phase as scoped. Packet Q2–Q7 kept the provisional kill, success, guardrail, and count-rule answers. Review Q8 kept decision PDC-05. Questions log Q23 promote was answered acting and has no owner answer in the packet. No answer was invented.
 
 ## eval
 
-Re-score of candidate 1 after the revise at 4c3b177. Lint of the candidate: PASS. Rows whose text the revise did not touch keep round 2's verdict. Re-judged: V4, and the H1 items for sign-in email and sign-in password, because the summary is the prose those items now have to agree with.
+Score of the promoted PRD `docs/prd/INIT-HF-001.md` after promote and after the owner resolved the packet. Lint of the live PRD: PASS. Lint of candidate 1: PASS. Candidates are not judged at this stage.
 
 ### Pass 1 — delivery bar
 
@@ -58,10 +58,10 @@ Re-score of candidate 1 after the revise at 4c3b177. Lint of the candidate: PASS
 | R12 | PASS | CAP-06 lets admin create and remove meals. JRN-05 Admin creates a meal and sees the meal they created. Discovered: Admin meal create and remove, and meal-plan transfer confirmation on removal — bring-in (PDC-39). |
 | R13 | PASS | Subscriber → healthy-foods; Meal booking record → healthy-foods-api. |
 | R14 | PASS | JRN-05 1. First sign-up becomes admin. 2. Admin creates a meal and sees the meal they created. 3. Admin removes a meal, sees it removed, and sees MSG-15. |
-| R15 | PASS | Count rules (Delphi Q5): booked count includes every meal booked for a slot in the window, including later cancelled meals. Threshold: more than 90% delivered. Window: 8 weeks from first release. Guardrail: cancelled booked meals stay under 10%. Kill: fail if 90% or fewer booked meals delivered in 8 weeks (PDC-44). |
+| R15 | PASS | Count rules: booked count includes every meal booked for a slot in the window, including later cancelled meals. Threshold: more than 90% delivered. Window: 8 weeks from first release. Guardrail: cancelled booked meals stay under 10%. Kill: fail if 90% or fewer booked meals delivered in 8 weeks (PDC-44). |
 | R16 | PASS | MSG-13 Sign-in did not succeed. You are not signed in. You can try signing in again. PDC-37: a failed sign-in shows the failed-sign-in message. |
 | R17 | PASS | STA-01 booked; STA-02 ready; STA-03 cancelled; STA-04 delivered. Lifecycle create in, change in, retire in, dependency-lost in. |
-| R18 | PASS | In: SCP-01 through SCP-13. Won't: nutrition catalog and recommendations. Admin meal create and remove — bring-in (PDC-39). |
+| R18 | PASS | In: SCP-01 through SCP-13. Won't: nutrition catalog and recommendations. Admin meal create and remove — bring-in (PDC-39). Packet Q1 owner answer A: keep this phase as scoped, including pause, skip, and custom diet profiles. |
 
 Material FAIL count: 0.
 
@@ -70,9 +70,9 @@ Material FAIL count: 0.
 | ID | Verdict | Severity | Quote |
 |---|---|---|---|
 | V1 | PASS | none | REQ-52 Admin sees the meal they created. REQ-37 the delivery person sees that same address and pin and can reach the drop-off. |
-| V2 | PASS | none | Adjacent live PRDs: none. `docs/prd/` holds no live PRD. |
+| V2 | PASS | none | Adjacent live PRDs: none. `docs/prd/` holds no other live PRD. |
 | V3 | PASS | none | REQ-51 Some booked, cancelled, or delivered counts are missing — the partial-path condition names the missing counts. REQ-02 The subscriber sees the plan paused. |
-| V4 | PASS | none | Summary: sign-in email is rejected when empty or missing @ and a password is never shown (PDC-37: reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message). PDC-37 chosen: Reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message. nfr: Sign-in email is rejected when empty or missing @; a password is never shown. |
+| V4 | PASS | none | Summary: sign-in email is rejected when empty or missing @ and a password is never shown (PDC-37). PDC-37 chosen: Reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message. nfr: Sign-in email is rejected when empty or missing @; a password is never shown. |
 | V5 | PASS | none | lint prd PASS. Open questions: none. REQ-52 Admin creates a meal. |
 
 Critical count: 0.
@@ -81,44 +81,29 @@ Critical count: 0.
 
 | ID | Verdict | Severity | Quote |
 |---|---|---|---|
-| H1 | PASS | none | Summary PDC-37: reject empty email or email without @; never show a password. Untrusted input sign-in email handling reject an empty value or a value with no @ matches nfr Sign-in email is rejected when empty or missing @. Untrusted input sign-in password handling never show the password matches nfr a password is never shown. ASM-03 status accepted-risk matches the assumptions table. |
+| H1 | PASS | none | Summary PDC-37: reject empty email or email without @; never show a password. Untrusted input sign-in email handling reject an empty value or a value with no @ matches nfr Sign-in email is rejected when empty or missing @. Untrusted input sign-in password handling never show the password matches nfr a password is never shown. ASM-03 status accepted-risk matches the assumptions table. Scope in SCP-01 through SCP-13 matches packet Q1 owner answer A. |
 
 Handover: **yes**.
 
 ### Recommendation
 
-**handover**
+**reshape**
 
-1. Candidate 1 is handover yes: V4 passes because the summary now states PDC-37 product handling, matching nfr Security and the PDC-37 chosen text. (candidate 1, rows: V4)
-2. Material FAIL count is 0 and Critical count is 0, and lint of the candidate is PASS. (candidate 1)
-3. No open question, open assumption, or pending owner decision remains on candidate 1. (candidate 1, rows: R8, R9)
+1. Packet Q1 is a root scope-change. The provisional answer moved pause, skip, and custom diet profiles (scope item SCP-05 and scope item SCP-06) to a later phase. The owner answered A: keep this phase as scoped, including those items. A changed root on the promoted PRD reshapes. (rows: R18)
+2. The promoted PRD rows are handover yes: lint of the live PRD is PASS, material FAIL count is 0, and Critical count is 0. The live PRD already carries scope item SCP-01 through scope item SCP-13. (rows: R1, V4, H1, R18)
+3. Packet Q2–Q7 kept the provisional kill, success, guardrail, and count-rule answers. Review Q8 kept decision PDC-05. Those answers are not roots. (rows: R15)
 
 ## manifest
 
 ```json
 {
   "id": "INIT-HF-001",
-  "stage": "candidate-1",
-  "round": 3,
-  "history": [
-    {
-      "round": 1,
-      "action": "revise",
-      "failed": ["R7a", "R8"],
-      "candidate": 1,
-      "consistency": false
-    },
-    {
-      "round": 2,
-      "action": "revise",
-      "failed": ["V4"],
-      "candidate": 1,
-      "consistency": false
-    }
-  ],
+  "stage": "promoted",
+  "round": 1,
+  "history": [],
   "escalation": null,
   "consistency": false,
-  "context_gaps": {"1": 0, "2": 0, "3": 0},
+  "context_gaps": {"1": 0},
   "judge": {
     "mode": "sub-agent",
     "brief": "Run /run-readiness INIT-HF-001 in the repo at /home/ubuntu/hf/healthy-foods-meta. Read only the files your read scope allows; you have no other context."
@@ -126,10 +111,13 @@ Handover: **yes**.
   "read": [
     "brief",
     "docs/outline/INIT-HF-001.md",
+    "docs/prd/INIT-HF-001.md",
     "docs/prd/INIT-HF-001/1.md",
     "docs/prd/INIT-HF-001/2.md",
     "docs/readiness/INIT-HF-001/questions.md",
     "docs/readiness/INIT-HF-001/report.md",
+    "docs/readiness/INIT-HF-001/decisions.md",
+    "docs/readiness/INIT-HF-001/evaluation.md",
     ".prayog/programme.json",
     ".prayog/service-catalog-nirman-box.yaml",
     "prayog-skills/skills/run-readiness/SKILL.md",
@@ -153,14 +141,14 @@ Handover: **yes**.
   "sources": [
     {"artifact": "prd-candidate", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001/1.md", "commit": "4c3b1773d1e54379c7e3166fdd3a6cd8f5027a03", "status": "unsigned"},
     {"artifact": "outline", "repo": "nirman-box/healthy-foods-meta", "path": "docs/outline/INIT-HF-001.md", "commit": "f8b969ea06192eaa1c046f1b67417068066647eb", "status": "unsigned"},
-    {"artifact": "prd", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001.md", "commit": "4c3b1773d1e54379c7e3166fdd3a6cd8f5027a03", "status": "missing"},
+    {"artifact": "prd", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001.md", "commit": "03ce5693553f906deeeebcce5a376d328edae725", "status": "unsigned"},
     {"artifact": "delphi-summary", "repo": "nirman-box/healthy-foods-meta", "path": "docs/delphi/INIT-HF-001.md", "commit": "7ff659e9c29e9e475248f0fdaace4cf77c15674c", "status": "unsigned"}
   ],
   "callouts": [
-    {"source": "prd-candidate", "what": "candidate 1 is on initiative/INIT-HF-001 and is not signed on develop", "effect": "readiness judged the lane copy"},
-    {"source": "outline", "what": "the outline is on initiative/INIT-HF-001 and is not signed on develop", "effect": "the candidate still cites that outline"},
-    {"source": "prd", "what": "no promoted PRD exists at candidate-1", "effect": "the live PRD was not judged"},
-    {"source": "delphi-summary", "what": "the Delphi summary is on initiative/INIT-HF-001 and is not signed on develop", "effect": "readiness judged the lane copy of the Delphi answers"}
+    {"source": "prd-candidate", "what": "candidate 1 is on initiative/INIT-HF-001 and is not signed on develop", "effect": "the promoted PRD was judged; candidate 1 stayed on disk and was not judged"},
+    {"source": "outline", "what": "the outline is on initiative/INIT-HF-001 and is not signed on develop", "effect": "the live PRD still cites that outline"},
+    {"source": "prd", "what": "the promoted PRD is on initiative/INIT-HF-001 and is not signed on develop", "effect": "readiness judged the lane copy"},
+    {"source": "delphi-summary", "what": "the Delphi summary is on initiative/INIT-HF-001 and is not signed on develop", "effect": "the live PRD still carries the Delphi answers"}
   ],
   "candidates": [
     {
@@ -183,10 +171,10 @@ Handover: **yes**.
         "R12": {"verdict": "PASS", "quote": "CAP-06 lets admin create and remove meals. JRN-05 Admin creates a meal and sees the meal they created. Discovered: Admin meal create and remove, and meal-plan transfer confirmation on removal — bring-in (PDC-39)."},
         "R13": {"verdict": "PASS", "quote": "Subscriber → healthy-foods; Meal booking record → healthy-foods-api."},
         "R14": {"verdict": "PASS", "quote": "JRN-05 1. First sign-up becomes admin. 2. Admin creates a meal and sees the meal they created. 3. Admin removes a meal, sees it removed, and sees MSG-15."},
-        "R15": {"verdict": "PASS", "quote": "Count rules (Delphi Q5): booked count includes every meal booked for a slot in the window, including later cancelled meals. Threshold: more than 90% delivered. Window: 8 weeks from first release. Kill: fail if 90% or fewer booked meals delivered in 8 weeks (PDC-44)."},
+        "R15": {"verdict": "PASS", "quote": "Count rules: booked count includes every meal booked for a slot in the window, including later cancelled meals. Threshold: more than 90% delivered. Window: 8 weeks from first release. Kill: fail if 90% or fewer booked meals delivered in 8 weeks (PDC-44)."},
         "R16": {"verdict": "PASS", "quote": "MSG-13 Sign-in did not succeed. You are not signed in. You can try signing in again. PDC-37: a failed sign-in shows the failed-sign-in message."},
         "R17": {"verdict": "PASS", "quote": "STA-01 booked; STA-02 ready; STA-03 cancelled; STA-04 delivered. Lifecycle create in, change in, retire in, dependency-lost in."},
-        "R18": {"verdict": "PASS", "quote": "In: SCP-01 through SCP-13. Won't: nutrition catalog and recommendations. Admin meal create and remove — bring-in (PDC-39)."},
+        "R18": {"verdict": "PASS", "quote": "In: SCP-01 through SCP-13. Won't: nutrition catalog and recommendations. Admin meal create and remove — bring-in (PDC-39). Packet Q1 owner answer A: keep this phase as scoped, including pause, skip, and custom diet profiles."},
         "V1": {"verdict": "PASS", "severity": "none", "quote": "REQ-52 Admin sees the meal they created. REQ-37 the delivery person sees that same address and pin and can reach the drop-off."},
         "V2": {"verdict": "PASS", "severity": "none", "quote": "Adjacent live PRDs: none."},
         "V3": {"verdict": "PASS", "severity": "none", "quote": "REQ-51 Some booked, cancelled, or delivered counts are missing — the partial-path condition names the missing counts."},
@@ -232,13 +220,13 @@ Handover: **yes**.
     }
   ],
   "recommend": {
-    "action": "handover",
+    "action": "reshape",
     "reasons": [
-      {"id": "1", "text": "Candidate 1 is handover yes: V4 passes because the summary now states PDC-37 product handling, matching nfr Security and the PDC-37 chosen text.", "candidate": 1, "rows": ["V4"]},
-      {"id": "2", "text": "Material FAIL count is 0 and Critical count is 0, and lint of the candidate is PASS.", "candidate": 1},
-      {"id": "3", "text": "No open question, open assumption, or pending owner decision remains on candidate 1.", "candidate": 1, "rows": ["R8", "R9"]}
+      {"id": "1", "text": "Packet Q1 is a root scope-change. The provisional answer moved pause, skip, and custom diet profiles (scope item SCP-05 and scope item SCP-06) to a later phase. The owner answered A: keep this phase as scoped, including those items. A changed root on the promoted PRD reshapes.", "rows": ["R18"]},
+      {"id": "2", "text": "The promoted PRD rows are handover yes: lint of the live PRD is PASS, material FAIL count is 0, and Critical count is 0. The live PRD already carries scope item SCP-01 through scope item SCP-13.", "rows": ["R1", "V4", "H1", "R18"]},
+      {"id": "3", "text": "Packet Q2-Q7 kept the provisional kill, success, guardrail, and count-rule answers. Review Q8 kept decision PDC-05. Those answers are not roots.", "rows": ["R15"]}
     ]
   },
-  "handoff": {"stage": "run-readiness", "outcome": "pass"}
+  "handoff": {"stage": "run-readiness", "outcome": "reshape"}
 }
 ```

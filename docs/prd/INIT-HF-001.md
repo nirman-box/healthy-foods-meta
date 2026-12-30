@@ -2236,10 +2236,17 @@ The subscriber sees each of these states (PDC-31: share the meal lifecycle to th
         "from": "review guardrail-fit success",
         "answer": "A — Keep decision PDC-05 as the cancel guardrail. The kill and success lines already measure undelivered booked meals; the guardrail measures cancel harm beside them",
         "declared_by": null
+      },
+      {
+        "q": "Q10",
+        "from": "review unowned-con Q23-A",
+        "answer": "A — Keep assumption ASM-03 as accepted-risk until release. The meal booking record shows it false if 90% or fewer booked meals are delivered in 8 weeks",
+        "declared_by": null
       }
     ],
     "comments": [
-      "Cancel harm and undelivered harm stay separate counts."
+      "Cancel harm and undelivered harm stay separate counts.",
+      "ASM-03 remains an accepted release bet."
     ]
   }
 }

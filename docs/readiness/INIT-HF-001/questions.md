@@ -569,8 +569,8 @@ on-behalf-of: Ankit Verma
 - raiser: product-manager
 - blocks: true
 - kind: promote
-- answer: promote candidate 1
-- answered-by: acting
+- answer: A — Promote candidate 1: the subscriber-kitchen-delivery-admin shape that meets the outline objective
+- answered-by: owner
 - round: 7
 - applies-to: 1
 - targets: E1

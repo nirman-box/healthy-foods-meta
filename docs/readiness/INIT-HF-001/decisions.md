@@ -225,3 +225,53 @@ on-behalf-of: Cursor Agent
 - applies-to: 1
 - targets: PDC-05
 - from: review guardrail-fit success
+
+## Q9 — Which candidate to promote · round 1, 9 of 9
+
+- question: Which candidate for work item INIT-HF-001 do you promote?
+- scenario: Readiness handed candidate 1 over, and candidate 2 is the red team's no-rival record, so there is one candidate. The evaluation recommends candidate 1. Only the product-manager's answer promotes.
+- example: Promote candidate 1. It is the only candidate readiness handed over, and it meets the outline objective.
+- recommendation: A — Candidate 1 is the only candidate, readiness handed it over, and it meets the outline objective. Candidate 2 is a no-rival record, so there is no other candidate to promote.
+- rests-on: Candidate 1 is handover yes [observed: docs/readiness/INIT-HF-001/report.md]; candidate 2 is a no-rival record [observed: docs/prd/INIT-HF-001/2.md]; candidate 1 carries the outline objective, including objective line OBJ-01, objective line OBJ-02, and objective line OBJ-03 [observed: docs/prd/INIT-HF-001/1.md]; the evaluation recommends candidate 1 [observed: docs/readiness/INIT-HF-001/evaluation.md]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Promote candidate 1: the subscriber-kitchen-delivery-admin shape that meets the outline objective | Candidate 1 is handover yes, meets the must-hold lines and first-release must items, and is the only candidate | Assumption ASM-03 stays a release bet with evidence none |
+| **B** | Do not promote candidate 1; send it back for revision | Another author pass can change the candidate before a live PRD exists | Readiness already handed candidate 1 over, and there is no rival shape to promote instead |
+
+- raiser: product-manager
+- blocks: true
+- kind: promote
+- answer: A — Promote candidate 1: the subscriber-kitchen-delivery-admin shape that meets the outline objective
+- answered-by: owner
+- round: 1
+- applies-to: 1
+- targets: E1
+- from: readiness-questions Q23
+- provisional: A — Promote candidate 1: the subscriber-kitchen-delivery-admin shape that meets the outline objective
+
+## Q10 — Promote con on assumption ASM-03 · round 1, 10 of 10
+
+- question: Choosing to promote candidate 1 accepts that assumption ASM-03 stays a release bet with evidence none. Should that con stay on the promoted PRD?
+- scenario: Promote question Q23 option A named this con. The promoted PRD already records assumption ASM-03 as accepted-risk until release. The review asks the owner to own that con.
+- example: Keep assumption ASM-03 as accepted-risk until release.
+- recommendation: A — The promoted PRD already names assumption ASM-03 as accepted-risk with the release signal. Owning the promote con does not change the paper.
+- rests-on: Assumption ASM-03 status accepted-risk [observed: docs/prd/INIT-HF-001.md]; promote option A named the release bet [observed: docs/readiness/INIT-HF-001/questions.md]
+- options:
+
+| option | text | pros | cons | edit |
+|---|---|---|---|---|
+| **A** | Keep assumption ASM-03 as accepted-risk until release. The meal booking record shows it false if 90% or fewer booked meals are delivered in 8 weeks | The promoted PRD already carries this accepted risk | The 8 weeks of use have not happened | none |
+| **B** | Reopen assumption ASM-03 and send the promoted PRD back | Another pass can change the kill | Readiness already accepted the bet | back into the cycle |
+
+- raiser: resolve-decisions
+- blocks: true
+- kind: success
+- answer: A — Keep assumption ASM-03 as accepted-risk until release. The meal booking record shows it false if 90% or fewer booked meals are delivered in 8 weeks
+- answered-by: owner
+- round: 1
+- applies-to: 1
+- targets: ASM-03
+- from: review unowned-con Q23-A
+- asked-to: product-manager
