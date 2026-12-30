@@ -9,7 +9,7 @@ lane: pm
 act: author
 actor: cursor-agent
 actor-type: agent
-on-behalf-of: ankitv89
+on-behalf-of: Cursor Agent
 contributors: ankit verma
 model: grok-4.7
 ---
@@ -74,13 +74,13 @@ Lifecycle of a booked meal (Q13): create in, change in, retire in, dependency-lo
 
 ## scope
 
-Intent: a subscriber gets booked healthy meals delivered on a repeating plan (Q7). Settled by Q7, with later additions from Q7's reply, Q8's reply, and Q13's reply.
+Intent: a subscriber gets booked healthy meals delivered on a repeating plan (Q7, Q40). Settled by Q7, with later additions from Q7's reply, Q8's reply, and Q13's reply. After promoted readiness, the owner kept this phase as scoped, including SCP-05 and SCP-06 (Q40).
 
 In: SCP-01 start a repeating healthy-meal plan; SCP-02 book meals against that plan; SCP-03 deliver a booked meal; SCP-04 count meals booked versus delivered; SCP-05 pause or skip; SCP-06 custom diet profiles; SCP-07 pay through a payment gateway; SCP-08 kitchen marks a meal ready or cancelled; SCP-09 admin tracks orders; SCP-10 subscriber cancels before the cancel timeline; SCP-11 actor sign-in with email; SCP-12 subscriber sets drop-off address and location pin; SCP-13 admin creates and removes meals, with transfer confirmation.
 
 Out: nutrition catalog and recommendations, because the job is receiving booked meals.
 
-Later: none. Pause, skip, and diet profiles were brought into this item (Q7).
+Later: none. Pause, skip, and diet profiles stay in this phase (Q7, Q40).
 
 ## assumptions
 
@@ -90,7 +90,7 @@ Later: none. Pause, skip, and diet profiles were brought into this item (Q7).
 
 ## adjacent
 
-None. `docs/prd/` holds no live PRD.
+None. `docs/prd/` holds this item's live PRD and no other live PRD.
 
 ## challenge
 
@@ -100,14 +100,14 @@ None. `docs/prd/` holds no live PRD.
 | C2 | asked | Q2 | No trigger; harm low if nothing ships |
 | C3 | asked | Q9 | Three shapes listed; PM chose the subscriber-kitchen-delivery-admin shape |
 | C4 | asked | Q11 | Actors named in Q3; exposures Q10; data flows Q11 |
-| C5 | settled | | No live PRD in docs/prd/ |
+| C5 | settled | | No other live PRD in docs/prd/ |
 | C6 | asked | Q38 | Fail if 90% or fewer booked meals delivered in 8 weeks |
 | C7 | asked | Q5 | More than 90% of booked meals delivered in 8 weeks |
 | C8 | asked | Q12 | Booked, ready, cancelled, delivered; subscriber cancel added in Q13 |
 | C9 | asked | Q13 | All four lifecycle stages in |
 | C10 | asked | Q6 | Appetite 8 weeks |
 | C11 | asked | Q1 | Evidence none; workaround cook, buy, or order one at a time |
-| C12 | asked | Q7 | Scope B plus payment; later items brought in |
+| C12 | asked | Q40 | Scope B plus payment; later items brought in; owner kept SCP-05 and SCP-06 in this phase |
 
 ## questions
 
@@ -225,6 +225,12 @@ Carried from readiness Q22; not asked again. Answer: C — Upstream: reshape the
 ### Q38 — Replacement kill after reshape · round 4
 Asked which kill replaces the refuted 30% undelivered line. Recommended A. Acting PM answer: A — Keep the subscriber-kitchen-delivery-admin shape and delivery in this phase. Replace the refuted kill: the shape fails if 90% or fewer booked meals are delivered in the 8 weeks from first release. Wrong behaviour: booked meals stay booked or ready past their slot and are not delivered. Evidence: none.
 
+### Q39 — Carried readiness Q23 (Which candidate to promote) · round 5
+Carried from readiness Q23; not asked again. Answer: A — Promote candidate 1: the subscriber-kitchen-delivery-admin shape that meets the outline objective
+
+### Q40 — Keep this phase as scoped · round 5
+Reshape after promoted readiness. Packet Q1 owner answer recorded; not asked again. Answer: A — Keep this phase as scoped: scope item SCP-01 through scope item SCP-13 stay in, including pause, skip, and custom diet profiles. Kill stays: fail if 90% or fewer booked meals are delivered in 8 weeks.
+
 ## manifest
 
 ```json
@@ -242,7 +248,10 @@ Asked which kill replaces the refuted 30% undelivered line. Recommended A. Actin
     "prayog-skills/references/objective.md",
     "prayog-skills/references/manifest-core.md",
     "prayog-skills/references/sources.md",
-    "prayog-skills/references/ids.md"
+    "prayog-skills/references/ids.md",
+    "docs/prd/INIT-HF-001.md",
+    "prayog-skills/references/next-step.md",
+    "prayog-skills/references/prompt-architecture.md"
   ],
   "jobs": [
     {
@@ -420,7 +429,7 @@ Asked which kill replaces the refuted 30% undelivered line. Recommended A. Actin
   },
   "scope": {
     "intent": "a subscriber gets booked healthy meals delivered on a repeating plan",
-    "q": "Q7",
+    "q": "Q40",
     "in": [
       {
         "id": "SCP-01",
@@ -445,12 +454,12 @@ Asked which kill replaces the refuted 30% undelivered line. Recommended A. Actin
       {
         "id": "SCP-05",
         "what": "pause or skip a week",
-        "settled_by": "Q7"
+        "settled_by": "Q40"
       },
       {
         "id": "SCP-06",
         "what": "custom diet profiles",
-        "settled_by": "Q7"
+        "settled_by": "Q40"
       },
       {
         "id": "SCP-07",
@@ -649,7 +658,7 @@ Asked which kill replaces the refuted 30% undelivered line. Recommended A. Actin
     },
     "C12": {
       "verdict": "asked",
-      "q": "Q7"
+      "q": "Q40"
     }
   },
   "context_gaps": {
@@ -1980,6 +1989,70 @@ Asked which kill replaces the refuted 30% undelivered line. Recommended A. Actin
       "rests_on": "readiness Q4 closed ASM-03 refuted [observed: docs/readiness/INIT-HF-001/questions.md]; readiness Q5 chose reshape [observed: docs/readiness/INIT-HF-001/questions.md]; success is more than 90% of booked meals delivered in 8 weeks [observed: docs/outline/INIT-HF-001.md ## success-measure]",
       "answer": "A — Keep the subscriber-kitchen-delivery-admin shape and delivery in this phase. Replace the refuted kill: the shape fails if 90% or fewer booked meals are delivered in the 8 weeks from first release. Wrong behaviour: booked meals stay booked or ready past their slot and are not delivered. Evidence: none.",
       "answered_by": "acting"
+    },
+    {
+      "id": "Q39",
+      "targets": [
+        "C1",
+        "C3"
+      ],
+      "round": 5,
+      "question": "Which candidate for work item INIT-HF-001 do you promote?",
+      "scenario": "Readiness handed candidate 1 over, and candidate 2 is the red team's no-rival record, so there is one candidate. The evaluation recommends candidate 1. Only the product-manager's answer promotes.",
+      "example": "Promote candidate 1. It is the only candidate readiness handed over, and it meets the outline objective.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Promote candidate 1: the subscriber-kitchen-delivery-admin shape that meets the outline objective",
+          "pros": "Candidate 1 is handover yes, meets the must-hold lines and first-release must items, and is the only candidate",
+          "cons": "Assumption ASM-03 stays a release bet with evidence none"
+        },
+        {
+          "id": "B",
+          "text": "Do not promote candidate 1; send it back for revision",
+          "pros": "Another author pass can change the candidate before a live PRD exists",
+          "cons": "Readiness already handed candidate 1 over, and there is no rival shape to promote instead"
+        }
+      ],
+      "recommendation": "A — Candidate 1 is the only candidate, readiness handed it over, and it meets the outline objective. Candidate 2 is a no-rival record, so there is no other candidate to promote.",
+      "rests_on": "Candidate 1 is handover yes [observed: docs/readiness/INIT-HF-001/report.md]; candidate 2 is a no-rival record [observed: docs/prd/INIT-HF-001/2.md]; candidate 1 carries the outline objective, including objective line OBJ-01, objective line OBJ-02, and objective line OBJ-03 [observed: docs/prd/INIT-HF-001/1.md]; the evaluation recommends candidate 1 [observed: docs/readiness/INIT-HF-001/evaluation.md]",
+      "answer": "A — Promote candidate 1: the subscriber-kitchen-delivery-admin shape that meets the outline objective",
+      "answered_by": "owner",
+      "carried_from": "readiness Q23"
+    },
+    {
+      "id": "Q40",
+      "targets": [
+        "C12"
+      ],
+      "round": 5,
+      "question": "Should INIT-HF-001 keep this 8-week phase as scoped, or move pause, skip, and custom diet profiles to a later phase, now that six owner choices wait in the decision packet?",
+      "scenario": "Promoted readiness round 1 sent the item back because packet Q1 is a root scope-change. The provisional answer moved pause, skip, and custom diet profiles to a later phase. The owner already answered A: keep this phase as scoped, including scope item SCP-05 and scope item SCP-06. The current kill stays: fail if 90% or fewer booked meals are delivered in 8 weeks.",
+      "example": "Keep this phase as scoped: scope item SCP-01 through scope item SCP-13 stay in, including pause, skip, and custom diet profiles.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Keep this phase as scoped: scope item SCP-01 through scope item SCP-13 stay in, including pause, skip, and custom diet profiles",
+          "pros": "The candidate already covers the outline scope and the bring-ins",
+          "cons": "The owner still has six choices to resolve in one packet"
+        },
+        {
+          "id": "B",
+          "text": "Move pause, skip, and custom diet profiles (scope item SCP-05 and scope item SCP-06) to a later phase; keep the first-release musts and the bring-ins this job already uses",
+          "pros": "The packet sits on a smaller phase, matching the cap signal",
+          "cons": "Pause, skip, and diet were brought into this item on the outline"
+        },
+        {
+          "id": "C",
+          "text": "Cut delivery of a booked meal (scope item SCP-03) from this phase and keep booking and payment only",
+          "pros": "Removes the delivery path the kill counts",
+          "cons": "Scope item SCP-03 is a first-release must, and the objective is that a subscriber receives meals"
+        }
+      ],
+      "recommendation": "B — The packet holds more owner choices than the cap, so a smaller phase is the packet's own signal. Pause, skip, and diet are the outline's may-flex items; cutting delivery would break a first-release must.",
+      "rests_on": "Decision packet cap is 5 owner choices [observed: prayog-skills/delivery-contract.yaml]; outline may-flex items are scope item SCP-05 and scope item SCP-06 [observed: docs/outline/INIT-HF-001.md]; first-release must includes scope item SCP-03 deliver a booked meal [observed: docs/outline/INIT-HF-001.md]; owner answered packet Q1 A, keep this phase as scoped [observed: docs/readiness/INIT-HF-001/decisions.md]",
+      "answer": "A — Keep this phase as scoped: scope item SCP-01 through scope item SCP-13 stay in, including pause, skip, and custom diet profiles",
+      "answered_by": "owner"
     }
   ],
   "handoff": {
