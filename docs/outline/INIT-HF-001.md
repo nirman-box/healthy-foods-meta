@@ -229,7 +229,7 @@ Asked which kill replaces the refuted 30% undelivered line. Recommended A. Actin
 Carried from readiness Q23; not asked again. Answer: A — Promote candidate 1: the subscriber-kitchen-delivery-admin shape that meets the outline objective
 
 ### Q40 — Keep this phase as scoped · round 5
-Reshape after promoted readiness. Packet Q1 owner answer recorded; not asked again. Answer: A — Keep this phase as scoped: scope item SCP-01 through scope item SCP-13 stay in, including pause, skip, and custom diet profiles. Kill stays: fail if 90% or fewer booked meals are delivered in 8 weeks.
+Reshape after promoted readiness. Carried from decisions Q1. Packet Q1 owner answer recorded; not asked again. Answer: A — Keep this phase as scoped: scope item SCP-01 through scope item SCP-13 stay in, including pause, skip, and custom diet profiles. Kill stays: fail if 90% or fewer booked meals are delivered in 8 weeks.
 
 ## manifest
 
@@ -2052,7 +2052,8 @@ Reshape after promoted readiness. Packet Q1 owner answer recorded; not asked aga
       "recommendation": "B — The packet holds more owner choices than the cap, so a smaller phase is the packet's own signal. Pause, skip, and diet are the outline's may-flex items; cutting delivery would break a first-release must.",
       "rests_on": "Decision packet cap is 5 owner choices [observed: prayog-skills/delivery-contract.yaml]; outline may-flex items are scope item SCP-05 and scope item SCP-06 [observed: docs/outline/INIT-HF-001.md]; first-release must includes scope item SCP-03 deliver a booked meal [observed: docs/outline/INIT-HF-001.md]; owner answered packet Q1 A, keep this phase as scoped [observed: docs/readiness/INIT-HF-001/decisions.md]",
       "answer": "A — Keep this phase as scoped: scope item SCP-01 through scope item SCP-13 stay in, including pause, skip, and custom diet profiles",
-      "answered_by": "owner"
+      "answered_by": "owner",
+      "carried_from": "decisions Q1"
     }
   ],
   "handoff": {
