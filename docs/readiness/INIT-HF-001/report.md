@@ -16,7 +16,7 @@ model: grok-4.7
 
 # Readiness — INIT-HF-001
 
-Stage `promoted`, round 2. The live PRD `docs/prd/INIT-HF-001.md` is judged after the outline reshape that followed round 1. Candidates stay on disk and are not judged. Lint of the live PRD: PASS. Packet Q1 was a root scope-change: the provisional answer moved pause, skip, and custom diet profiles to a later phase; the owner answered A, keep this phase as scoped, including scope item SCP-05 and scope item SCP-06. The reshaped outline now records that owner answer as outline Q40. The live PRD still carries scope item SCP-01 through scope item SCP-13, including pause, skip, and custom diet profiles. Outline Q40 records the owner keep in the outline prose and scope. The outline question Q40 does not carry packet Q1 (`carried_from` is absent). A changed root that the outline does not carry yet reshapes. The rows are handover yes. Next step: reshape.
+Stage `promoted`, round 3. The live PRD `docs/prd/INIT-HF-001.md` is judged after the outline carry that followed round 2. Candidates stay on disk and are not judged. Lint of the live PRD: PASS. Packet Q1 was a root scope-change: the provisional answer moved pause, skip, and custom diet profiles to a later phase; the owner answered A, keep this phase as scoped, including scope item SCP-05 and scope item SCP-06. Outline Q40 now has `carried_from` `decisions Q1` and records that owner answer. The live PRD still carries scope item SCP-01 through scope item SCP-13, including pause, skip, and custom diet profiles. The live PRD has no owner decision for packet Q1. A changed root that the paper has not folded as an owner decision reshapes. The rows are handover yes. Next step: reshape.
 
 ## impact
 
@@ -32,11 +32,11 @@ Catalogue seams only, never as-built:
 
 ## questions
 
-The questions log keeps Q1–Q23. Settled answers were not asked again. This round asked nothing: the live PRD has no open question, no open assumption, and no pending owner decision. The owner resolved the decision packet. Packet Q1 changed a root; the reshaped outline now carries that answer as outline Q40. Packet Q2–Q7 kept the provisional kill, success, guardrail, and count-rule answers. Review Q8 kept decision PDC-05. Review Q10 kept assumption ASM-03 as accepted-risk until release. Packet Q9 kept promote of candidate 1. No answer was invented.
+The questions log keeps Q1–Q23. Settled answers were not asked again. This round asked nothing: the live PRD has no open question, no open assumption, and no pending owner decision. The owner resolved the decision packet. Packet Q1 changed a root; outline Q40 now carries that answer with `carried_from` `decisions Q1`. The live PRD still matches that scope and has no owner decision for packet Q1. Packet Q2–Q7 kept the provisional kill, success, guardrail, and count-rule answers. Review Q8 kept decision PDC-05. Review Q10 kept assumption ASM-03 as accepted-risk until release. Packet Q9 kept promote of candidate 1. No answer was invented.
 
 ## eval
 
-Score of the promoted PRD `docs/prd/INIT-HF-001.md` against the reshaped outline. Lint of the live PRD: PASS. Lint of candidate 1: PASS. Candidates are not judged at this stage. From round 2, rows whose text nobody touched keep last round's verdict. The outline reshape recorded outline Q40; the live PRD scope words still match.
+Score of the promoted PRD `docs/prd/INIT-HF-001.md` against the outline that now carries packet Q1. Lint of the live PRD: PASS. Lint of candidate 1: PASS. Candidates are not judged at this stage. From round 2, rows whose text nobody touched keep last round's verdict. The live PRD text did not change. Outline Q40 now carries packet Q1; the live PRD scope words still match.
 
 ### Pass 1 — delivery bar
 
@@ -61,7 +61,7 @@ Score of the promoted PRD `docs/prd/INIT-HF-001.md` against the reshaped outline
 | R15 | PASS | Count rules: booked count includes every meal booked for a slot in the window, including later cancelled meals. Threshold: more than 90% delivered. Window: 8 weeks from first release. Guardrail: cancelled booked meals stay under 10%. Kill: fail if 90% or fewer booked meals delivered in 8 weeks (PDC-44). |
 | R16 | PASS | MSG-13 Sign-in did not succeed. You are not signed in. You can try signing in again. PDC-37: a failed sign-in shows the failed-sign-in message. |
 | R17 | PASS | STA-01 booked; STA-02 ready; STA-03 cancelled; STA-04 delivered. Lifecycle create in, change in, retire in, dependency-lost in. |
-| R18 | PASS | In: SCP-01 through SCP-13, including SCP-05 pause or skip a week and SCP-06 custom diet profiles. Won't: nutrition catalog and recommendations. Outline Q40: keep this phase as scoped, including pause, skip, and custom diet profiles. Later on the outline: none. |
+| R18 | PASS | In: SCP-01 through SCP-13, including SCP-05 pause or skip a week and SCP-06 custom diet profiles. Won't: nutrition catalog and recommendations. Outline Q40: keep this phase as scoped, including pause, skip, and custom diet profiles. Outline Q40 carried_from decisions Q1. Later on the outline: none. |
 
 Material FAIL count: 0.
 
@@ -89,7 +89,7 @@ Handover: **yes**.
 
 **reshape**
 
-1. Packet Q1 is a root scope-change. The owner answered A: keep this phase as scoped, including scope item SCP-05 and scope item SCP-06. Outline Q40 records that answer in prose, and the live PRD still matches that scope. Outline Q40 has no `carried_from` for packet Q1, so the changed root is not carried yet. A changed root on the promoted PRD reshapes until the outline carries it. (rows: R18)
+1. Packet Q1 is a root scope-change. The owner answered A: keep this phase as scoped, including scope item SCP-05 and scope item SCP-06. Outline Q40 now carries that answer with `carried_from` `decisions Q1`, and the live PRD still matches that scope. The live PRD has no owner decision for packet Q1. A changed root that the paper has not folded as an owner decision reshapes. (rows: R18)
 2. The promoted PRD rows are handover yes: lint of the live PRD is PASS, material FAIL count is 0, and Critical count is 0. The live PRD already carries scope item SCP-01 through scope item SCP-13. (rows: R1, V4, H1, R18)
 3. Packet Q2–Q7 kept the provisional kill, success, guardrail, and count-rule answers. Review Q8 kept decision PDC-05. Review Q10 kept assumption ASM-03 as accepted-risk. Those answers are not roots. (rows: R15, R8)
 
@@ -99,13 +99,14 @@ Handover: **yes**.
 {
   "id": "INIT-HF-001",
   "stage": "promoted",
-  "round": 2,
+  "round": 3,
   "history": [
-    {"round": 1, "action": "reshape", "failed": [], "candidate": "promoted", "consistency": false}
+    {"round": 1, "action": "reshape", "failed": [], "candidate": "promoted", "consistency": false},
+    {"round": 2, "action": "reshape", "failed": [], "candidate": "promoted", "consistency": false}
   ],
   "escalation": null,
   "consistency": false,
-  "context_gaps": {"1": 0, "2": 0},
+  "context_gaps": {"1": 0, "2": 0, "3": 0},
   "judge": {
     "mode": "sub-agent",
     "brief": "Run /run-readiness INIT-HF-001 in the repo at /home/ubuntu/hf/healthy-foods-meta. Read only the files your read scope allows; you have no other context."
@@ -142,13 +143,13 @@ Handover: **yes**.
   ],
   "sources": [
     {"artifact": "prd-candidate", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001/1.md", "commit": "4c3b1773d1e54379c7e3166fdd3a6cd8f5027a03", "status": "unsigned"},
-    {"artifact": "outline", "repo": "nirman-box/healthy-foods-meta", "path": "docs/outline/INIT-HF-001.md", "commit": "fd61691516d7a37b33e10cf7729aabddf00c40f0", "status": "unsigned"},
+    {"artifact": "outline", "repo": "nirman-box/healthy-foods-meta", "path": "docs/outline/INIT-HF-001.md", "commit": "a3b6df96608f511edb7f33e6c22132365cf584af", "status": "unsigned"},
     {"artifact": "prd", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001.md", "commit": "4dbd31e66a787c8b636fd6c1f4abc84514ee9ee4", "status": "unsigned"},
     {"artifact": "delphi-summary", "repo": "nirman-box/healthy-foods-meta", "path": "docs/delphi/INIT-HF-001.md", "commit": "7ff659e9c29e9e475248f0fdaace4cf77c15674c", "status": "unsigned"}
   ],
   "callouts": [
     {"source": "prd-candidate", "what": "candidate 1 is on initiative/INIT-HF-001 and is not signed on develop", "effect": "the promoted PRD was judged; candidate 1 stayed on disk and was not judged"},
-    {"source": "outline", "what": "the outline is on initiative/INIT-HF-001 and is not signed on develop", "effect": "the live PRD still cites that outline; outline Q40 now records the owner keep of SCP-05 and SCP-06"},
+    {"source": "outline", "what": "the outline is on initiative/INIT-HF-001 and is not signed on develop", "effect": "the live PRD still cites that outline; outline Q40 now carries packet Q1 and records the owner keep of SCP-05 and SCP-06"},
     {"source": "prd", "what": "the promoted PRD is on initiative/INIT-HF-001 and is not signed on develop", "effect": "readiness judged the lane copy"},
     {"source": "delphi-summary", "what": "the Delphi summary is on initiative/INIT-HF-001 and is not signed on develop", "effect": "the live PRD still carries the Delphi answers"}
   ],
@@ -176,7 +177,7 @@ Handover: **yes**.
         "R15": {"verdict": "PASS", "quote": "Count rules: booked count includes every meal booked for a slot in the window, including later cancelled meals. Threshold: more than 90% delivered. Window: 8 weeks from first release. Kill: fail if 90% or fewer booked meals delivered in 8 weeks (PDC-44)."},
         "R16": {"verdict": "PASS", "quote": "MSG-13 Sign-in did not succeed. You are not signed in. You can try signing in again. PDC-37: a failed sign-in shows the failed-sign-in message."},
         "R17": {"verdict": "PASS", "quote": "STA-01 booked; STA-02 ready; STA-03 cancelled; STA-04 delivered. Lifecycle create in, change in, retire in, dependency-lost in."},
-        "R18": {"verdict": "PASS", "quote": "In: SCP-01 through SCP-13, including SCP-05 pause or skip a week and SCP-06 custom diet profiles. Won't: nutrition catalog and recommendations. Outline Q40: keep this phase as scoped, including pause, skip, and custom diet profiles."},
+        "R18": {"verdict": "PASS", "quote": "In: SCP-01 through SCP-13, including SCP-05 pause or skip a week and SCP-06 custom diet profiles. Won't: nutrition catalog and recommendations. Outline Q40: keep this phase as scoped, including pause, skip, and custom diet profiles. Outline Q40 carried_from decisions Q1."},
         "V1": {"verdict": "PASS", "severity": "none", "quote": "REQ-52 Admin sees the meal they created. REQ-37 the delivery person sees that same address and pin and can reach the drop-off."},
         "V2": {"verdict": "PASS", "severity": "none", "quote": "Adjacent live PRDs: none."},
         "V3": {"verdict": "PASS", "severity": "none", "quote": "REQ-51 Some booked, cancelled, or delivered counts are missing — the partial-path condition names the missing counts."},
@@ -224,7 +225,7 @@ Handover: **yes**.
   "recommend": {
     "action": "reshape",
     "reasons": [
-      {"id": "1", "text": "Packet Q1 is a root scope-change. The owner answered A: keep this phase as scoped, including scope item SCP-05 and scope item SCP-06. Outline Q40 records that answer in prose, and the live PRD still matches that scope. Outline Q40 has no carried_from for packet Q1, so the changed root is not carried yet. A changed root on the promoted PRD reshapes until the outline carries it.", "rows": ["R18"]},
+      {"id": "1", "text": "Packet Q1 is a root scope-change. The owner answered A: keep this phase as scoped, including scope item SCP-05 and scope item SCP-06. Outline Q40 now carries that answer with carried_from decisions Q1, and the live PRD still matches that scope. The live PRD has no owner decision for packet Q1. A changed root that the paper has not folded as an owner decision reshapes.", "rows": ["R18"]},
       {"id": "2", "text": "The promoted PRD rows are handover yes: lint of the live PRD is PASS, material FAIL count is 0, and Critical count is 0. The live PRD already carries scope item SCP-01 through scope item SCP-13.", "rows": ["R1", "V4", "H1", "R18"]},
       {"id": "3", "text": "Packet Q2-Q7 kept the provisional kill, success, guardrail, and count-rule answers. Review Q8 kept decision PDC-05. Review Q10 kept assumption ASM-03 as accepted-risk. Those answers are not roots.", "rows": ["R15", "R8"]}
     ]

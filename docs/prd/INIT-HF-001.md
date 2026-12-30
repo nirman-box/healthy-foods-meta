@@ -345,6 +345,7 @@ ASM-03: 90% or fewer booked meals are delivered in the 8 weeks from first releas
 | PDC-71 | Delphi Q5 | keep or change | Count rules: cancelled meals stay in booked count; delivered includes late marks; future slots wait | Acting PM answered after round 1 | delphi Q5 |
 | PDC-72 | Close ASM-03 | accepted-risk; refuted | accepted-risk until release | Acting PM accepts the bet; only real use settles it | delphi Q1 — Kill assumption ASM-03 |
 | PDC-73 | Promote | candidate 1; candidate 2 | candidate 1 | Acting PM chose the only handed-over candidate | evaluate Q23 — Promote |
+| PDC-74 | Owner scope | Keep full phase; move pause skip diet later | Keep this phase as scoped, including SCP-05 and SCP-06 | Owner answered A on packet Q1 | owner Q1 — Smaller phase for the owner packet |
 PDC-09: chosen shape is subscriber plans and pays; kitchen marks ready or cancelled; delivery person delivers; admin tracks orders refines PDC-08: shapes considered; PM added delivery, kitchen, and admin. PDC-05: success window 8 weeks, count lands in the meal booking record, cancelled under 10% refines PDC-04: success counts meals booked versus delivered, above 90%. PDC-15: kill window 8 weeks; wrong behaviour is undelivered past the slot refines PDC-14: fail if undelivered booked meals are above 30%. PDC-13: subscriber can cancel before the cancel timeline refines PDC-12: booked, ready, cancelled, and delivered states and movers. PDC-22: no replacement this round; keep the refuted kill and reshape the outline refines PDC-09: chosen shape is subscriber plans and pays; kitchen marks ready or cancelled; delivery person delivers; admin tracks orders. PDC-39: bring in admin meal create and remove refines PDC-36: admin presets meals.
 
 ### challenge
@@ -2175,6 +2176,12 @@ The subscriber sees each of these states (PDC-31: share the meal lifecycle to th
       "kind": "promote",
       "source_stage": "promote",
       "q": "Q23"
+    },
+    {
+      "id": "PDC-74",
+      "kind": "scope-change",
+      "source_stage": "owner",
+      "q": "Q1"
     }
   ],
   "challenge": {
