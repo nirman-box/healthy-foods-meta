@@ -15,7 +15,7 @@ on-behalf-of: Cursor Agent
 
 # Decisions — INIT-HF-001
 
-- status: awaiting-owner
+- status: resolved
 - cycle: 1
 - checked-at: 2026-12-30T18:07:21Z
 
@@ -37,7 +37,8 @@ on-behalf-of: Cursor Agent
 - raiser: product-manager
 - blocks: true
 - kind: scope-change
-- answer: 
+- answer: A — Keep this phase as scoped: scope item SCP-01 through scope item SCP-13 stay in, including pause, skip, and custom diet profiles
+- answered-by: owner
 - round: 1
 - applies-to: 1
 - targets: R18
@@ -62,7 +63,8 @@ on-behalf-of: Cursor Agent
 - raiser: product-manager
 - blocks: true
 - kind: success
-- answer: 
+- answer: A — Keep the subscriber-kitchen-delivery-admin shape and delivery in this phase. Replace the refuted kill: the shape fails if 90% or fewer booked meals are delivered in the 8 weeks from first release. Wrong behaviour: booked meals stay booked or ready past their slot and are not delivered. Evidence: none.
+- answered-by: owner
 - round: 1
 - applies-to: 1
 - targets: C6
@@ -87,7 +89,8 @@ on-behalf-of: Cursor Agent
 - raiser: product-manager
 - blocks: true
 - kind: success
-- answer: 
+- answer: A — Keep assumption ASM-03: fail if 90% or fewer booked meals are delivered in the 8 weeks from first release
+- answered-by: owner
 - round: 1
 - applies-to: 1
 - targets: ASM-03
@@ -112,7 +115,8 @@ on-behalf-of: Cursor Agent
 - raiser: product-manager
 - blocks: true
 - kind: success
-- answer: 
+- answer: A — Keep decision PDC-44 as the reshaped outline set it
+- answered-by: owner
 - round: 1
 - applies-to: 1
 - targets: PDC-44
@@ -137,7 +141,8 @@ on-behalf-of: Cursor Agent
 - raiser: product-manager
 - blocks: true
 - kind: success
-- answer: 
+- answer: A — Keep decision PDC-04: more than 90% of booked meals delivered in 8 weeks
+- answered-by: owner
 - round: 1
 - applies-to: 1
 - targets: PDC-04
@@ -162,7 +167,8 @@ on-behalf-of: Cursor Agent
 - raiser: product-manager
 - blocks: true
 - kind: success
-- answer: 
+- answer: A — Keep decision PDC-05: cancelled booked meals stay under 10% in those 8 weeks
+- answered-by: owner
 - round: 1
 - applies-to: 1
 - targets: PDC-05
@@ -187,9 +193,35 @@ on-behalf-of: Cursor Agent
 - raiser: product-manager
 - blocks: true
 - kind: success
-- answer: 
+- answer: A — Booked count includes every meal booked for a slot in the window, including later cancelled meals. Delivered means the delivery person marked delivered, including after the slot. Meals whose slot has not passed are out of the rate until the slot passes. Cancelled meals also count on the guardrail
+- answered-by: owner
 - round: 1
 - applies-to: 1
 - targets: PDC-04
 - from: delphi-questions Q5
 - provisional: A — Booked count includes every meal booked for a slot in the window, including later cancelled meals. Delivered means the delivery person marked delivered, including after the slot. Meals whose slot has not passed are out of the rate until the slot passes. Cancelled meals also count on the guardrail
+
+## Q8 — Guardrail fit · round 1, 8 of 8
+
+- question: Does decision PDC-05, cancelled booked meals under 10%, measure the harm this shape can cause?
+- scenario: The promoted PRD's guardrail counts cancelled booked meals. The harm this shape can cause is a booked meal that stays booked or ready past its slot and is not delivered. The review asks whether the guardrail catches that harm.
+- example: Keep decision PDC-05. Cancelled booked meals stay under 10%. Undelivered booked meals stay on the kill and success lines.
+- recommendation: A — The harm of a meal not handed over is already the kill and the success measure. The guardrail's job is the separate cancel harm the outline named.
+- rests-on: Outline guardrail is cancelled booked meals under 10% [observed: docs/outline/INIT-HF-001.md]; kill and success count booked versus delivered [observed: docs/prd/INIT-HF-001.md]
+- options:
+
+| option | text | pros | cons | edit |
+|---|---|---|---|---|
+| **A** | Keep decision PDC-05 as the cancel guardrail. The kill and success lines already measure undelivered booked meals; the guardrail measures cancel harm beside them | Cancel harm and undelivered harm stay separate counts | A high cancel rate can still leave most remaining meals delivered | none |
+| **B** | Replace decision PDC-05 with a guardrail on undelivered booked meals | The guardrail would repeat the kill count | The outline already set cancelled booked meals under 10% | change PDC-05 |
+| **C** | Drop decision PDC-05 | One less count | The outline requires a guardrail beside success | remove PDC-05 |
+
+- raiser: resolve-decisions
+- blocks: true
+- kind: success
+- answer: A — Keep decision PDC-05 as the cancel guardrail. The kill and success lines already measure undelivered booked meals; the guardrail measures cancel harm beside them
+- answered-by: owner
+- round: 1
+- applies-to: 1
+- targets: PDC-05
+- from: review guardrail-fit success

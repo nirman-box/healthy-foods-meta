@@ -2226,6 +2226,21 @@ The subscriber sees each of these states (PDC-31: share the meal lifecycle to th
   "handoff": {
     "stage": "write-prd",
     "outcome": "promoted"
+  },
+  "review": {
+    "cycle": 1,
+    "status": "resolved",
+    "entries": [
+      {
+        "q": "Q8",
+        "from": "review guardrail-fit success",
+        "answer": "A — Keep decision PDC-05 as the cancel guardrail. The kill and success lines already measure undelivered booked meals; the guardrail measures cancel harm beside them",
+        "declared_by": null
+      }
+    ],
+    "comments": [
+      "Cancel harm and undelivered harm stay separate counts."
+    ]
   }
 }
 ```
