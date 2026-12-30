@@ -16,11 +16,11 @@ model: grok-4.7
 
 # Readiness — INIT-HF-001
 
-Stage `candidate-1`, round 1 of the pass after the outline reshape and the completed Delphi. This is a fresh judgement of rewritten candidate 1 at commit 7ff659e. Earlier readiness papers on disk are the pre-reshape pass and count as history; this stage's round count restarted on the reshaped outline. Candidate 2 is its manifest alone (no-rival) and is not judged. Candidate 1 carries the reshaped kill (90% or fewer booked meals delivered in the 8 weeks from first release), the Delphi Q5 count rules, and no open OPQ. Candidate 1 is handover no: row R7a fails because sign-in email and password handling is only an engineering decision, and kill assumption ASM-03 stays open. The PM still needs to close ASM-03. Next step: revise.
+Stage `candidate-1`, round 2 of the pass after the outline reshape and the completed Delphi. Candidate 1 was revised at commit ad451b9. Round 1 of this stage found material FAIL on R7a (sign-in email and password handling was only an engineering decision) and R8 (kill assumption ASM-03 stayed open). This round re-judges the ids the revise touched: ASM-03 is now accepted-risk as a release bet, and sign-in email and password now have product handling. R7a and R8 pass. Candidate 1 is still handover no: V4 fails because the summary still says PDC-37 is an engineering decision for design, while nfr Security, the untrusted-input handling, and the PDC-37 chosen text now reject empty email or email without @ and never show a password. No new blocking question is required; the author can make the summary agree. Next step: revise.
 
 ## impact
 
-A subscriber starts a repeating plan, books a meal admin created, pays, pauses or skips, sets a diet profile, sets a drop-off, and cancels before the cancel timeline. Kitchen staff mark a booked meal ready or cancelled. A delivery person delivers a ready meal. Admin tracks every order and creates or removes meals. Payment goes through Razorpay. The reshaped kill is 90% or fewer booked meals delivered in 8 weeks. Delphi Q5 set the booked, delivered, future-slot, and cancelled-meal count rules. Admin-created meals stay while the meal exists. Meal names are greater than 5 and less than 32 characters.
+A subscriber starts a repeating plan, books a meal admin created, pays, pauses or skips, sets a diet profile, sets a drop-off, and cancels before the cancel timeline. Kitchen staff mark a booked meal ready or cancelled. A delivery person delivers a ready meal. Admin tracks every order and creates or removes meals. Payment goes through Razorpay. The reshaped kill is 90% or fewer booked meals delivered in 8 weeks. Delphi Q5 set the booked, delivered, future-slot, and cancelled-meal count rules. Admin-created meals stay while the meal exists. Meal names are greater than 5 and less than 32 characters. Sign-in email is rejected when empty or missing @; a password is never shown.
 
 ## grounding
 
@@ -32,13 +32,11 @@ Catalogue seams only, never as-built:
 
 ## questions
 
-The pre-reshape log keeps Q1–Q22. Settled answers were not asked again. Delphi Q1–Q5 kept ASM-03, PDC-44, PDC-04, PDC-05, and the count rules; those answers were not asked again.
-
-This round needs the PM to close kill assumption ASM-03. Delphi Q1 kept the kill line; it did not close ASM-03 as accepted-risk. The answer is not invented here. The question is not appended to the log in this turn.
+The questions log keeps Q1–Q22. Settled answers were not asked again. This round asked nothing: R7a and R8 now pass on the revised paper, and the remaining V4 FAIL is a summary that still names the old PDC-37 handling. That is an author consistency fix, not a PM decision. No answer was invented.
 
 ## eval
 
-Blind score of rewritten candidate 1. Lint of the candidate: PASS. This is a fresh judgement after reshape and Delphi, so every row is scored on the current paper.
+Re-score of candidate 1 after the revise at ad451b9. Lint of the candidate: PASS. Rows whose text the revise did not touch keep round 1's verdict. Re-judged: R7, R7a, R8, R16, V4, V5, H1, and the H1 items for sign-in email, sign-in password, and ASM-03.
 
 ### Pass 1 — delivery bar
 
@@ -50,22 +48,22 @@ Blind score of rewritten candidate 1. Lint of the candidate: PASS. This is a fre
 | R4 | PASS | REQ-13 The subscriber sees MSG-11 until 60 seconds, then MSG-12. REQ-21 until 5 minutes, then MSG-06 if unpaid. |
 | R5 | PASS | REQ-55 Someone who is not admin tries to create or remove a meal: the action is refused and they see MSG-10. REQ-34 A subscriber signs up with email and signs in. |
 | R6 | PASS | CTR-01 Provider Razorpay, Consumer healthy-foods. CTR-02 Provider healthy-foods-api, Consumer healthy-foods. |
-| R7 | PASS | Security specified; Migration N/A — no live product data to move; Rollback N/A — first release of this item. |
-| R7a | FAIL | Sign-in email and password handling is an engineering decision for the design phase, not a product call (PDC-37). Admin-created meal names must be greater than 5 and less than 32 characters (PDC-43). |
+| R7 | PASS | Security: Sign-in email is rejected when empty or missing @; a password is never shown; a failed sign-in shows the failed-sign-in message (PDC-37). Migration N/A — no live product data to move; Rollback N/A — first release of this item. |
+| R7a | PASS | Sign-in email is rejected when empty or missing @; a password is never shown; a failed sign-in shows the failed-sign-in message (PDC-37). Admin-created meal names must be greater than 5 and less than 32 characters (PDC-43). |
 | R7b | PASS | Admin-created meals stay while the meal exists; admin, the subscriber who books, and kitchen staff see them; basis meal fulfilment (PDC-42). |
-| R8 | FAIL | Open assumption: ASM-03: 90% or fewer booked meals are delivered in the 8 weeks from first release — kill, evidence none (outline Q38). Status open. Delphi said ASM-03 stays open until release. |
+| R8 | PASS | ASM-03: 90% or fewer booked meals are delivered in the 8 weeks from first release — kill, evidence none. Confirm by PM, release. Status accepted-risk. Accepted as a release bet; the meal booking record will show it false. |
 | R9 | PASS | Open questions: none. |
 | R10 | PASS | Nutrition catalog and recommendations, because the job is receiving booked meals, not browsing foods. |
 | R11 | PASS | REQ-37 The subscriber sees the address and pin they set; the delivery person sees that same address and pin and can reach the drop-off. |
 | R12 | PASS | CAP-06 lets admin create and remove meals. JRN-05 Admin creates a meal and sees the meal they created. Discovered: Admin meal create and remove, and meal-plan transfer confirmation on removal — bring-in (PDC-39). |
 | R13 | PASS | Subscriber → healthy-foods; Meal booking record → healthy-foods-api. |
 | R14 | PASS | JRN-05 1. First sign-up becomes admin. 2. Admin creates a meal and sees the meal they created. 3. Admin removes a meal, sees it removed, and sees MSG-15. |
-| R15 | PASS | Count rules (Delphi Q5): booked count includes every meal booked for a slot in the window, including later cancelled meals. Delivered means the delivery person marked delivered, including after the slot. Threshold: more than 90% delivered. Window: 8 weeks from first release. Guardrail: cancelled booked meals stay under 10%. Kill: fail if 90% or fewer booked meals delivered in 8 weeks (PDC-44). |
-| R16 | PASS | MSG-15 This meal is removed. Confirm transfer of the meal plan to a new meal plan. MSG-16 There are no meals yet. Create a meal before a subscriber books. |
+| R15 | PASS | Count rules (Delphi Q5): booked count includes every meal booked for a slot in the window, including later cancelled meals. Threshold: more than 90% delivered. Window: 8 weeks from first release. Guardrail: cancelled booked meals stay under 10%. Kill: fail if 90% or fewer booked meals delivered in 8 weeks (PDC-44). |
+| R16 | PASS | MSG-13 Sign-in did not succeed. You are not signed in. You can try signing in again. PDC-37: a failed sign-in shows the failed-sign-in message. |
 | R17 | PASS | STA-01 booked; STA-02 ready; STA-03 cancelled; STA-04 delivered. Lifecycle create in, change in, retire in, dependency-lost in. |
 | R18 | PASS | In: SCP-01 through SCP-13. Won't: nutrition catalog and recommendations. Admin meal create and remove — bring-in (PDC-39). |
 
-Material FAIL count: 2 (R7a, R8).
+Material FAIL count: 0.
 
 ### Pass 2 — consistency
 
@@ -74,16 +72,16 @@ Material FAIL count: 2 (R7a, R8).
 | V1 | PASS | none | REQ-52 Admin sees the meal they created. REQ-37 the delivery person sees that same address and pin and can reach the drop-off. |
 | V2 | PASS | none | Adjacent live PRDs: none. `docs/prd/` holds no live PRD. |
 | V3 | PASS | none | REQ-51 Some booked, cancelled, or delivered counts are missing — the partial-path condition names the missing counts. REQ-02 The subscriber sees the plan paused. |
-| V4 | PASS | none | waiting bound 60 s and 5 min match nfr Performance: become failure after 60 seconds, or after 5 minutes for payment. PDC-14 records the earlier 30% line as superseded on reshape by outline Q38. |
+| V4 | FAIL | critical | Summary: sign-in email and password handling is an engineering decision for design (PDC-37: sign-in email and password handling is an engineering decision for design). PDC-37 chosen: Reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message. nfr: Sign-in email is rejected when empty or missing @; a password is never shown. |
 | V5 | PASS | none | lint prd PASS. Open questions: none. REQ-52 Admin creates a meal. |
 
-Critical count: 0.
+Critical count: 1 (V4).
 
 ### Pass 3 — honesty
 
 | ID | Verdict | Severity | Quote |
 |---|---|---|---|
-| H1 | PASS | none | Exposure meal admin created matches REQ-03 The subscriber sees the meal admin created and the slot, and REQ-38 Kitchen staff see the meal admin created and the slot. ASM-03 status open matches the assumptions table. Data flow admin-created meals matches PDC-42. Untrusted input admin-created meal name matches PDC-43. Sign-in email handling in the manifest matches PDC-37. |
+| H1 | PASS | none | Untrusted input sign-in email handling reject an empty value or a value with no @ matches nfr Sign-in email is rejected when empty or missing @. Untrusted input sign-in password handling never show the password matches nfr a password is never shown. ASM-03 status accepted-risk matches the assumptions table. |
 
 Handover: **no**.
 
@@ -91,9 +89,9 @@ Handover: **no**.
 
 **revise**
 
-1. Candidate 1 is handover no: material FAIL on R8 because kill assumption ASM-03 stays open, and material FAIL on R7a because sign-in email and password handling is only an engineering decision. (candidate 1, rows: R7a, R8)
-2. Kill assumption ASM-03 stays open; the PM still needs to close it as accepted-risk or refuted. That close is not invented here. (candidate 1, rows: R8)
-3. Candidate 1 carries the reshaped kill, the Delphi Q5 count rules, and no open OPQ; those carried lines are not asked again. (candidate 1, rows: R9, R15)
+1. Candidate 1 is handover no: V4 fails because the summary still says PDC-37 is an engineering decision for design, while nfr Security and the PDC-37 chosen text now reject empty email or email without @ and never show a password. (candidate 1, rows: V4)
+2. R7a now passes: sign-in email is rejected when empty or missing @, and a password is never shown. (candidate 1, rows: R7a)
+3. R8 now passes: kill assumption ASM-03 is accepted-risk as a release bet, with the meal booking record as the signal that shows it false. (candidate 1, rows: R8)
 
 ## manifest
 
@@ -101,11 +99,19 @@ Handover: **no**.
 {
   "id": "INIT-HF-001",
   "stage": "candidate-1",
-  "round": 1,
-  "history": [],
+  "round": 2,
+  "history": [
+    {
+      "round": 1,
+      "action": "revise",
+      "failed": ["R7a", "R8"],
+      "candidate": 1,
+      "consistency": false
+    }
+  ],
   "escalation": null,
   "consistency": false,
-  "context_gaps": {"1": 0},
+  "context_gaps": {"1": 0, "2": 0},
   "judge": {
     "mode": "sub-agent",
     "brief": "Run /run-readiness INIT-HF-001 in the repo at /home/ubuntu/hf/healthy-foods-meta. Read only the files your read scope allows; you have no other context."
@@ -138,9 +144,9 @@ Handover: **no**.
     "prayog-skills/references/stop.md"
   ],
   "sources": [
-    {"artifact": "prd-candidate", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001/1.md", "commit": "7ff659e9c29e9e475248f0fdaace4cf77c15674c", "status": "unsigned"},
+    {"artifact": "prd-candidate", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001/1.md", "commit": "ad451b96c93205e8b6d81f332a21a900f0025108", "status": "unsigned"},
     {"artifact": "outline", "repo": "nirman-box/healthy-foods-meta", "path": "docs/outline/INIT-HF-001.md", "commit": "f8b969ea06192eaa1c046f1b67417068066647eb", "status": "unsigned"},
-    {"artifact": "prd", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001.md", "commit": "7ff659e9c29e9e475248f0fdaace4cf77c15674c", "status": "missing"},
+    {"artifact": "prd", "repo": "nirman-box/healthy-foods-meta", "path": "docs/prd/INIT-HF-001.md", "commit": "ad451b96c93205e8b6d81f332a21a900f0025108", "status": "missing"},
     {"artifact": "delphi-summary", "repo": "nirman-box/healthy-foods-meta", "path": "docs/delphi/INIT-HF-001.md", "commit": "7ff659e9c29e9e475248f0fdaace4cf77c15674c", "status": "unsigned"}
   ],
   "callouts": [
@@ -160,10 +166,10 @@ Handover: **no**.
         "R4": {"verdict": "PASS", "quote": "REQ-13 The subscriber sees MSG-11 until 60 seconds, then MSG-12. REQ-21 until 5 minutes, then MSG-06 if unpaid."},
         "R5": {"verdict": "PASS", "quote": "REQ-55 Someone who is not admin tries to create or remove a meal: the action is refused and they see MSG-10. REQ-34 A subscriber signs up with email and signs in."},
         "R6": {"verdict": "PASS", "quote": "CTR-01 Provider Razorpay, Consumer healthy-foods. CTR-02 Provider healthy-foods-api, Consumer healthy-foods."},
-        "R7": {"verdict": "PASS", "material": true, "quote": "Security specified; Migration N/A — no live product data to move; Rollback N/A — first release of this item."},
-        "R7a": {"verdict": "FAIL", "quote": "Sign-in email and password handling is an engineering decision for the design phase, not a product call (PDC-37). Admin-created meal names must be greater than 5 and less than 32 characters (PDC-43)."},
+        "R7": {"verdict": "PASS", "material": true, "quote": "Security: Sign-in email is rejected when empty or missing @; a password is never shown; a failed sign-in shows the failed-sign-in message (PDC-37). Migration N/A — no live product data to move; Rollback N/A — first release of this item."},
+        "R7a": {"verdict": "PASS", "quote": "Sign-in email is rejected when empty or missing @; a password is never shown; a failed sign-in shows the failed-sign-in message (PDC-37). Admin-created meal names must be greater than 5 and less than 32 characters (PDC-43)."},
         "R7b": {"verdict": "PASS", "quote": "Admin-created meals stay while the meal exists; admin, the subscriber who books, and kitchen staff see them; basis meal fulfilment (PDC-42)."},
-        "R8": {"verdict": "FAIL", "quote": "Open assumption: ASM-03: 90% or fewer booked meals are delivered in the 8 weeks from first release — kill, evidence none (outline Q38). Status open."},
+        "R8": {"verdict": "PASS", "quote": "ASM-03: 90% or fewer booked meals are delivered in the 8 weeks from first release — kill, evidence none. Confirm by PM, release. Status accepted-risk. Accepted as a release bet; the meal booking record will show it false."},
         "R9": {"verdict": "PASS", "quote": "Open questions: none."},
         "R10": {"verdict": "PASS", "quote": "Nutrition catalog and recommendations, because the job is receiving booked meals, not browsing foods."},
         "R11": {"verdict": "PASS", "quote": "REQ-37 The subscriber sees the address and pin they set; the delivery person sees that same address and pin and can reach the drop-off."},
@@ -171,15 +177,15 @@ Handover: **no**.
         "R13": {"verdict": "PASS", "quote": "Subscriber → healthy-foods; Meal booking record → healthy-foods-api."},
         "R14": {"verdict": "PASS", "quote": "JRN-05 1. First sign-up becomes admin. 2. Admin creates a meal and sees the meal they created. 3. Admin removes a meal, sees it removed, and sees MSG-15."},
         "R15": {"verdict": "PASS", "quote": "Count rules (Delphi Q5): booked count includes every meal booked for a slot in the window, including later cancelled meals. Threshold: more than 90% delivered. Window: 8 weeks from first release. Kill: fail if 90% or fewer booked meals delivered in 8 weeks (PDC-44)."},
-        "R16": {"verdict": "PASS", "quote": "MSG-15 This meal is removed. Confirm transfer of the meal plan to a new meal plan. MSG-16 There are no meals yet. Create a meal before a subscriber books."},
+        "R16": {"verdict": "PASS", "quote": "MSG-13 Sign-in did not succeed. You are not signed in. You can try signing in again. PDC-37: a failed sign-in shows the failed-sign-in message."},
         "R17": {"verdict": "PASS", "quote": "STA-01 booked; STA-02 ready; STA-03 cancelled; STA-04 delivered. Lifecycle create in, change in, retire in, dependency-lost in."},
         "R18": {"verdict": "PASS", "quote": "In: SCP-01 through SCP-13. Won't: nutrition catalog and recommendations. Admin meal create and remove — bring-in (PDC-39)."},
         "V1": {"verdict": "PASS", "severity": "none", "quote": "REQ-52 Admin sees the meal they created. REQ-37 the delivery person sees that same address and pin and can reach the drop-off."},
         "V2": {"verdict": "PASS", "severity": "none", "quote": "Adjacent live PRDs: none."},
         "V3": {"verdict": "PASS", "severity": "none", "quote": "REQ-51 Some booked, cancelled, or delivered counts are missing — the partial-path condition names the missing counts."},
-        "V4": {"verdict": "PASS", "severity": "none", "quote": "waiting bound 60 s and 5 min match nfr Performance: become failure after 60 seconds, or after 5 minutes for payment."},
+        "V4": {"verdict": "FAIL", "severity": "critical", "quote": "Summary: sign-in email and password handling is an engineering decision for design (PDC-37: sign-in email and password handling is an engineering decision for design). PDC-37 chosen: Reject empty email or email without @; never show a password; failed sign-in shows the failed-sign-in message. nfr: Sign-in email is rejected when empty or missing @; a password is never shown."},
         "V5": {"verdict": "PASS", "severity": "none", "quote": "lint prd PASS. Open questions: none."},
-        "H1": {"verdict": "PASS", "severity": "none", "quote": "Exposure meal admin created matches REQ-03 The subscriber sees the meal admin created and the slot. ASM-03 status open matches the assumptions table."}
+        "H1": {"verdict": "PASS", "severity": "none", "quote": "Untrusted input sign-in email handling reject an empty value or a value with no @ matches nfr Sign-in email is rejected when empty or missing @. ASM-03 status accepted-risk matches the assumptions table."}
       },
       "adjacent_checks": [],
       "exposure_checks": [
@@ -205,8 +211,8 @@ Handover: **no**.
         {"input": "drop-off", "holds": true, "prose_id": "PDC-26", "quote": "drop-off address and pin must be present before the delivery person sees them."},
         {"input": "kitchen ready or cancelled mark", "holds": true, "prose_id": "PDC-26", "quote": "kitchen mark reject empty or over-long values."},
         {"input": "delivery delivered mark", "holds": true, "prose_id": "PDC-26", "quote": "delivery mark reject empty or over-long values."},
-        {"input": "sign-in email", "holds": true, "prose_id": "PDC-37", "quote": "Sign-in email and password handling is an engineering decision for the design phase, not a product call."},
-        {"input": "sign-in password", "holds": true, "prose_id": "PDC-37", "quote": "Sign-in email and password handling is an engineering decision for the design phase, not a product call."},
+        {"input": "sign-in email", "holds": true, "prose_id": "PDC-37", "quote": "Sign-in email is rejected when empty or missing @; a password is never shown; a failed sign-in shows the failed-sign-in message."},
+        {"input": "sign-in password", "holds": true, "prose_id": "PDC-37", "quote": "a password is never shown; a failed sign-in shows the failed-sign-in message."},
         {"input": "admin-created meal name", "holds": true, "prose_id": "PDC-43", "quote": "Admin-created meal names must be greater than 5 and less than 32 characters."}
       ],
       "state_checks": [
@@ -218,13 +224,16 @@ Handover: **no**.
       "pending_decisions": []
     }
   ],
+  "regressions": [
+    {"row": "V4", "changed": ["PDC-37"]}
+  ],
   "recommend": {
     "action": "revise",
     "n": 1,
     "reasons": [
-      {"id": "1", "text": "Candidate 1 is handover no: material FAIL on R8 because kill assumption ASM-03 stays open, and material FAIL on R7a because sign-in email and password handling is only an engineering decision.", "candidate": 1, "rows": ["R7a", "R8"]},
-      {"id": "2", "text": "Kill assumption ASM-03 stays open; the PM still needs to close it as accepted-risk or refuted. That close is not invented here.", "candidate": 1, "rows": ["R8"]},
-      {"id": "3", "text": "Candidate 1 carries the reshaped kill, the Delphi Q5 count rules, and no open OPQ; those carried lines are not asked again.", "candidate": 1, "rows": ["R9", "R15"]}
+      {"id": "1", "text": "Candidate 1 is handover no: V4 fails because the summary still says PDC-37 is an engineering decision for design, while nfr Security and the PDC-37 chosen text now reject empty email or email without @ and never show a password.", "candidate": 1, "rows": ["V4"]},
+      {"id": "2", "text": "R7a now passes: sign-in email is rejected when empty or missing @, and a password is never shown.", "candidate": 1, "rows": ["R7a"]},
+      {"id": "3", "text": "R8 now passes: kill assumption ASM-03 is accepted-risk as a release bet, with the meal booking record as the signal that shows it false.", "candidate": 1, "rows": ["R8"]}
     ]
   },
   "handoff": {"stage": "run-readiness", "outcome": "findings"}
