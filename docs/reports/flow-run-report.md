@@ -114,7 +114,7 @@ The panel ran in two rounds. Expert roles: food-delivery consumer UX, visual and
 | Welcome shows a dash | Tier 0 bug against REQ-34. Token carries email. Live welcome showed the email. |
 | Skip week shows 2020-W01 | Not reproduced. Live input is `2026-W01`. |
 
-The UI uplift triaged as Tier 0. No CR file.
+The UI uplift is CR-03, UI uplift to food-delivery grade (Swiggy/Zomato comparable). Ankit asked for a CR. Tier 2, because it changes UX acceptance. It adds REQ-59. The Delphi brief is `healthy-foods-design` `docs/ux/INIT-HF-001/delphi-ui-panel.md`. The implementation merged in web pull requests 15, 16, and 17.
 
 ### UX, spec, and plan
 
@@ -139,10 +139,30 @@ Recording: `/opt/cursor/artifacts/demo2/demo.mp4`.
 
 The develop run showed the email, resume, skip default `2026-W01`, kitchen ready, delivery delivered, and the subscriber refusal on Admin.
 
+### Change requests
+
+| CR | Title | Tier | Result |
+|---|---|---|---|
+| CR-01 | Resume a paused plan | 2 | Accepted and grounded. REQ-02 now includes resume. |
+| CR-02 | Signup keeps the requested role | 2 | Accepted and grounded. REQ-36 no longer makes the first signup admin. |
+| CR-03 | UI uplift to food-delivery grade (Swiggy/Zomato comparable) | 2 | Accepted and grounded. Adds REQ-59. |
+
+PM reviews are on https://github.com/nirman-box/healthy-foods-meta/pull/11.
+
 ### Grounding
 
-CR-01 and CR-02 are marked accepted on https://github.com/nirman-box/healthy-foods-meta/pull/11. Grounding waits for the PM comment review link in `approvals.pm`. https://github.com/nirman-box/healthy-foods-meta/pull/9 used a branch name prayog rejected and needs no further change.
+The grounded PRD is `docs/prd/INIT-HF-001-Grounded.md`, gated in https://github.com/nirman-box/healthy-foods-meta/pull/15. It applied CR-01, CR-02, and CR-03. The signed PRD and those CRs are stamped superseded by the grounded PRD.
+
+### Delphi panel
+
+Two rounds. Expert roles: food-delivery consumer UX, visual and brand, mobile-first interaction, accessibility, and ops-tool UX. Round 1 found the grey shell, bare status text, and meals disappearing after kitchen or delivery marks. Round 2 converged on brand green `#0f7a4a`, warm accent `#e85d04`, cards, a shared header, WCAG AA contrast on the green buttons, and meal names as the imagery stand-in. The brief is `docs/ux/INIT-HF-001/delphi-ui-panel.md` in healthy-foods-design.
+
+### Before and after
+
+Before: `/opt/cursor/artifacts/demo2/before/`.
+After: `/opt/cursor/artifacts/demo2/after/`.
+Demo: `/opt/cursor/artifacts/demo2/demo.mp4`.
 
 ### Test-run deviation
 
-`task_verified_author: true` was re-added for this round: meta pull request 8, design pull request 9, api pull request 18, web pull request 14. The revert is the last step.
+`task_verified_author: true` was re-added for this round and then reverted. It is absent on `develop` in all four repos.
