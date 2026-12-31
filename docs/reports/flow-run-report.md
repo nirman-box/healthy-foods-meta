@@ -65,7 +65,7 @@ No wave-close approval adjustment was landed. The closeout check reads the close
 
 ## Open items
 
-- Restore the prayog policy in all four repos.
+- The prayog policy restore pull requests were merged in all four repos: healthy-foods-meta 7, healthy-foods-design 7, healthy-foods-api 12, and healthy-foods 12. Confirm `task_verified_author` is absent on `develop`.
 - Fix skip week, requirement REQ-43. Tier 0 defect, still open.
 - Replace in-memory records with Postgres, as the specs say.
 - Measure the 60-second and 5-minute waits.
