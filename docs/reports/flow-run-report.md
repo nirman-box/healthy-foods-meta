@@ -34,7 +34,7 @@ The failed sign-in screen is not a defect. It shows the required message: `Sign-
 
 The UX brief, HTML lo-fi, validation plan, and validation report were merged. The UX gate passed while the prototype manifest still recorded Figma as pending. Ankit noticed that gap.
 
-Figma was added after that gate. The file is https://www.figma.com/design/gEHwNt54h7sKmTRXHNOL0t, named version Lo-fi round 1. Page Lo-fi screens holds SCR-01 through SCR-12. Page Journey flows holds JRN-01 through JRN-05. The design pull request updates the prototype manifest, the UX index, and closes validation finding F-01.
+Figma was added after that gate. The file is https://www.figma.com/design/gEHwNt54h7sKmTRXHNOL0t, named version Lo-fi round 1. Page Lo-fi screens holds SCR-01 through SCR-12. Page Journey flows holds JRN-01 through JRN-05. healthy-foods-design pull request 8 updated the prototype manifest, the UX index, and closed validation finding F-01.
 
 ## Solution architect
 
@@ -85,6 +85,7 @@ The feature branches could not take a direct policy commit: the feature ruleset 
 - healthy-foods integrate pull request: https://github.com/nirman-box/healthy-foods/pull/13
 - Skip-week fix: https://github.com/nirman-box/healthy-foods-api/pull/14
 - Test-run policy exception: https://github.com/nirman-box/healthy-foods-api/pull/15
+- Figma papers: https://github.com/nirman-box/healthy-foods-design/pull/8
 
 ## Open items
 
