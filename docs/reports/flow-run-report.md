@@ -166,3 +166,72 @@ Demo: `/opt/cursor/artifacts/demo2/demo.mp4`.
 ### Test-run deviation
 
 `task_verified_author: true` was re-added for this round and then reverted. It is absent on `develop` in all four repos.
+
+## Round 3
+
+Wave 3 is closed and integrated. The food-app screens and the four defect fixes are on `develop` in `healthy-foods` and `healthy-foods-api`.
+
+### Delphi round 3
+
+The same five roles scored the finished screens. Every score is at least 8/10.
+
+| Expert | Score |
+|---|---|
+| Food-delivery consumer UX | 8/10 |
+| Visual and brand | 8/10 |
+| Mobile-first interaction | 8/10 |
+| Accessibility | 8/10 |
+| Ops-tool UX | 8/10 |
+
+The record is `healthy-foods-design` `docs/ux/INIT-HF-001/delphi-ui-panel.md`, merged in https://github.com/nirman-box/healthy-foods-design/pull/14.
+
+### Merged pull requests
+
+| Repo | Pull request | Lane |
+|---|---|---|
+| healthy-foods | 24 | harness, `task_verified_author` |
+| healthy-foods-api | 24 | harness, `task_verified_author` |
+| healthy-foods-design | 13 | harness, `task_verified_author` |
+| healthy-foods-meta | 18 | harness, `task_verified_author` |
+| healthy-foods | 23 | task TSK-W3-01 |
+| healthy-foods-api | 23 | task TSK-W3-01 |
+| healthy-foods | 25 | closeout W3 |
+| healthy-foods-api | 25 | closeout W3 |
+| healthy-foods | 26 | integrate W3 |
+| healthy-foods-api | 26 | integrate W3 |
+| healthy-foods-design | 14 | Delphi round 3 and wave 3 plan |
+
+### Issue to pull request
+
+| Issue | Pull request | Evidence |
+|---|---|---|
+| healthy-foods#19 | healthy-foods#23 | Demo `/opt/cursor/artifacts/demo-final/demo.mp4` at 0:10. Subscriber sees “Admin is only for admin accounts.” |
+| healthy-foods#20 | healthy-foods#23 | Demo at 0:07 paused, 0:08 active. |
+| healthy-foods#21 | healthy-foods#23 and healthy-foods-api#23 | Demo at 0:34 kitchen ready, 0:40 delivery delivered. Empty-state sentence is absent while a meal is on the list. |
+| healthy-foods#22 | healthy-foods#23 | Demo at 0:16 kitchen account, 0:17 delivery account, 0:31 kitchen lands on `/kitchen`, 0:36 delivery lands on `/delivery`. |
+
+### Requirement coverage
+
+API unit tests: 60 passed on `develop`. Web unit tests: 76 passed on `develop`.
+
+| REQ | Status | Evidence |
+|---|---|---|
+| REQ-01 to REQ-12 | verified | matching API tests `test_tcs_001` through `test_tcs_012`, and the web suites |
+| REQ-13, REQ-20, REQ-21, REQ-23, REQ-25, REQ-27, REQ-58 | verified in test, clock not measured | hold-header tests, not a measured 60-second or 5-minute wait |
+| REQ-14 to REQ-19, REQ-22, REQ-24, REQ-26, REQ-28 to REQ-46 | verified | matching API tests and web screens |
+| REQ-47 to REQ-57 | verified | matching API tests |
+| REQ-59 | verified for the grounded screens | demo and after screenshots at 375px and 1280px. The grounded row names plan, meals, pay, admin, sign-in, and sign-up. The same shell is also on kitchen, delivery, and the admin refusal screen. |
+
+Not fully verified: the wait-limit requirements above were not timed on a real clock. Records are still in process memory. Payment tests use the in-app gateway stub, not a live Razorpay charge.
+
+The grounded PRD was not regenerated. No new change request was accepted after CR-03. REQ-59 stays as grounded.
+
+### Demo
+
+Recording: `/opt/cursor/artifacts/demo-final/demo.mp4`.
+Before: `/opt/cursor/artifacts/demo-final/before/`.
+After: `/opt/cursor/artifacts/demo-final/after/`.
+
+### CR-03
+
+CR-03 is implemented on `develop`. The food-app shell, brand mark, meal photos, and role screens are in the demo. Closure of the initiative ticket waits until the exception revert below is on `develop`.
