@@ -93,3 +93,56 @@ The feature branches could not take a direct policy commit: the feature ruleset 
 - Measure the 60-second and 5-minute waits.
 - Ankit will restore the ruleset review rules that were lifted for this test run.
 - Revert `task_verified_author` on healthy-foods-api `develop` after this closure pull request merges.
+
+
+## Round 2
+
+Wave 2 is closed and integrated. The live check ran on `develop` after the integrate merges.
+
+### Delphi UI panel
+
+The panel ran in two rounds. Expert roles: food-delivery consumer UX, visual and brand, mobile-first interaction, accessibility, and ops-tool UX. The converged brief is `healthy-foods-design` `docs/ux/INIT-HF-001/delphi-ui-panel.md`. The UX brief hi-fi direction is in `docs/ux/INIT-HF-001/ux-brief.md`. Design pull requests: https://github.com/nirman-box/healthy-foods-design/pull/10 and https://github.com/nirman-box/healthy-foods-design/pull/11.
+
+### Gap triage
+
+| Gap | Outcome |
+|---|---|
+| Resume a paused plan | Tier 2. CR-01. Implemented. |
+| First signup becomes admin | Tier 2. CR-02 replaces REQ-36. Implemented. |
+| No screen to add kitchen or delivery | Tier 0 bug against REQ-35. Admin form added. |
+| Kitchen and delivery lose meal status | Tier 0 bug against REQ-08 and REQ-09. Lists keep ready and delivered. |
+| Welcome shows a dash | Tier 0 bug against REQ-34. Token carries email. Live welcome showed the email. |
+| Skip week shows 2020-W01 | Not reproduced. Live input is `2026-W01`. |
+
+The UI uplift triaged as Tier 0. No CR file.
+
+### UX, spec, and plan
+
+- UX: Delphi brief and hi-fi direction merged.
+- Spec: wave 2 task records and closeouts were written on the feature branches, then dropped at the integrate gate.
+- Plan: wave 2 order is in `docs/plan/INIT-HF-001.md`.
+
+### Wave 2
+
+| Repo | Task | Closeout | Integrate |
+|---|---|---|---|
+| healthy-foods-api | pull request 19 | pull request 20 | pull request 21 |
+| healthy-foods | pull request 15 | pull request 16 | pull request 17 |
+
+`feature/INIT-HF-001` was deleted in both repos after integrate.
+
+### Live evidence
+
+Before screenshots: `/opt/cursor/artifacts/demo2/before/`.
+After screenshots: `/opt/cursor/artifacts/demo2/after/`.
+Recording: `/opt/cursor/artifacts/demo2/demo.mp4`.
+
+The develop run showed the email, resume, skip default `2026-W01`, kitchen ready, delivery delivered, and the subscriber refusal on Admin.
+
+### Grounding
+
+CR-01 and CR-02 are marked accepted on https://github.com/nirman-box/healthy-foods-meta/pull/11. Grounding waits for the PM comment review link in `approvals.pm`. https://github.com/nirman-box/healthy-foods-meta/pull/9 used a branch name prayog rejected and needs no further change.
+
+### Test-run deviation
+
+`task_verified_author: true` was re-added for this round: meta pull request 8, design pull request 9, api pull request 18, web pull request 14. The revert is the last step.
