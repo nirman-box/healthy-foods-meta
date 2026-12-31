@@ -235,3 +235,78 @@ After: `/opt/cursor/artifacts/demo-final/after/`.
 ### CR-03
 
 CR-03 is implemented on `develop`. The food-app shell, brand mark, meal photos, and role screens are in the demo. Closure of the initiative ticket waits until the exception revert below is on `develop`.
+
+## Round 4
+
+Wave 4 fixed issues #28 through #32, timed the seven wait-limit requirements on a real clock, and merged through the task, closeout, and integrate lanes.
+
+### Merged pull requests
+
+| Repo | Pull request | What merged |
+|---|---|---|
+| healthy-foods | 33 | harness HARNESS-HF-039 |
+| healthy-foods-api | 28 | harness HARNESS-HF-040 |
+| healthy-foods-design | 16 | harness HARNESS-HF-041 |
+| healthy-foods-meta | 21 | harness HARNESS-HF-042 |
+| healthy-foods | 34 | task TSK-W4-01 |
+| healthy-foods-api | 29 | task TSK-W4-01 |
+| healthy-foods | 35 | closeout W4 |
+| healthy-foods-api | 30 | closeout W4 |
+| healthy-foods | 36 | integrate wave 4 |
+| healthy-foods-api | 31 | integrate wave 4 |
+| healthy-foods-design | 18 | Delphi round 4 |
+
+healthy-foods-design pull request 17 carried the same Delphi commit on a branch name Prayog rejected. It is recorded as merged because that commit reached `develop` through pull request 18.
+
+### Issue to pull request
+
+| Issue | Pull request | Demo |
+|---|---|---|
+| healthy-foods#28 | healthy-foods#34, integrate healthy-foods#36 | `/opt/cursor/artifacts/demo-round4/demo.mp4` at 0:08. Checkout shows the order summary and Pay. |
+| healthy-foods#29 | healthy-foods#34, integrate healthy-foods#36 | Demo at 0:07. The banner says lentil stew is booked, and Lentil Stew is in Your bookings. |
+| healthy-foods#30 | healthy-foods#34, integrate healthy-foods#36 | Demo at 0:19. The ready drop shows 12 Lake Road and PIN 560001. |
+| healthy-foods#31 | healthy-foods#34 and healthy-foods-api#29, integrate healthy-foods#36 and healthy-foods-api#31 | Demo at 0:04. The menu shows one Millet Bowl, one Quinoa Salad, and one Lentil Stew. |
+| healthy-foods#32 | healthy-foods#34, integrate healthy-foods#36 | Demo at 0:12. The plan screen says No plan yet, and Pause plan, Resume plan, Save diet, and Skip week are faded. |
+
+All five issues are closed.
+
+### Requirement coverage
+
+API unit tests: 62 passed on the integrate branch. Web unit tests: 83 passed on the integrate branch.
+
+| REQ | Status | Evidence |
+|---|---|---|
+| REQ-01 to REQ-12 | verified | matching API tests `test_tcs_001` through `test_tcs_012`, and the web suites |
+| REQ-13 | verified | real-clock wait, 60220 ms, then `That did not finish. Try again.` |
+| REQ-14 to REQ-19 | verified | matching API tests and web screens |
+| REQ-20 | verified | real-clock wait, 60180 ms |
+| REQ-21 | exception | the 5-minute hold ended at 300058 ms, and the screen showed MSG-12. REQ-21 asks for MSG-06 after 5 minutes. |
+| REQ-22 to REQ-26 | verified | matching API tests and web screens |
+| REQ-23 | verified | real-clock wait, 60257 ms |
+| REQ-25 | verified | real-clock wait, 60238 ms |
+| REQ-27 | verified | real-clock wait, 60096 ms |
+| REQ-28 to REQ-57 | verified | matching API tests and web screens |
+| REQ-58 | verified | real-clock wait, 60126 ms |
+| REQ-59 | verified | demo and after screenshots at 375px and 1280px |
+
+Records are still in process memory. Payment tests use the in-app gateway stub, not a live Razorpay charge.
+
+The grounded PRD was not regenerated. No new change request was accepted in round 4.
+
+### Delphi round 4
+
+| Expert | Score |
+|---|---|
+| Food-delivery consumer UX | 9/10 |
+| Visual and brand | 9/10 |
+| Mobile-first interaction | 8/10 |
+| Accessibility | 8/10 |
+| Ops-tool UX | 9/10 |
+
+### Demo
+
+Recording: `/opt/cursor/artifacts/demo-round4/demo.mp4`.
+Before: `/opt/cursor/artifacts/demo-round4/before/`.
+After: `/opt/cursor/artifacts/demo-round4/after/`.
+Wait evidence: `/opt/cursor/artifacts/demo-round4/wait-evidence.json`.
+
