@@ -6,6 +6,7 @@
   "repo": "healthy-foods-meta",
   "repo_role": "meta",
   "task_gate": "verified",
+  "task_verified_author": true,
   "wave_signoff": "none",
   "required_labels": {},
   "removes_on_push": [
