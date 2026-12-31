@@ -13,7 +13,12 @@ on-behalf-of: ankitv89
 contributors: ankit verma
 model: grok-4.7
 supersedes: null
+superseded-by: docs/prd/INIT-HF-001-Grounded.md
+superseded-by-digest: sha256:4ea3e2de666b9f78fa644dcf277e74c1549ba9e9b2b4d8f50fd65f3470af5075
+superseded-by-commit: b5c39deffa155b1913ac30a083d143fbb110b995
 ---
+
+> **Superseded by [docs/prd/INIT-HF-001-Grounded.md](INIT-HF-001-Grounded.md)** — digest sha256:4ea3e2de666b9f78fa644dcf277e74c1549ba9e9b2b4d8f50fd65f3470af5075, grounding commit b5c39deffa155b1913ac30a083d143fbb110b995. Read that file for the requirements in force.
 
 # PRD — INIT-HF-001
 
