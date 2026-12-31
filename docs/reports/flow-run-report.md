@@ -1,111 +1,74 @@
-# Flow run report — INIT-HF-001
+# Flow-run report — INIT-HF-001
 
-Progress handoff. The PRD lane is written and the PRD gate pull request is open. `prayog` later passed on the harness and PRD pull requests. Merges are still blocked on review. UX, solution, contract, and Wave 1 have not started.
+Consolidated record of the Healthy Foods delivery run. One account, `ankitv89`, played every persona. GitHub refused `APPROVE` reviews and label writes from the agent integration, so task verification and review were completed from Ankit's account.
 
-## Where to resume
+## Outcome
 
-1. Have a person approve and merge the open pull requests. `prayog` is now green on the harness and PRD pull requests. This integration still cannot approve or admin-merge. The web repo also requires status check `ci`, and that workflow runs only on `main`, so the web harness pull request stays blocked until `ci` reports on `develop`.
-2. Merge the harness pull requests first, so `develop` carries the `feat/cr-lane` setup:
-   - https://github.com/nirman-box/healthy-foods-meta/pull/2
-   - https://github.com/nirman-box/healthy-foods-design/pull/1
-   - https://github.com/nirman-box/healthy-foods-api/pull/2
-   - https://github.com/nirman-box/healthy-foods/pull/2
-3. Merge the PRD gate: https://github.com/nirman-box/healthy-foods-meta/pull/3 (`prd: INIT-HF-001`). Pre-drop facts commit `bc6c258`. Head after the drop: `e5d1119`.
-4. Resume the UX lane in `healthy-foods-design` on `initiative/INIT-HF-001-ux` with `/write-ux-brief INIT-HF-001`. The brief refuses until `docs/prd/INIT-HF-001.md` is on meta `origin/develop`.
-5. Then solution design, contract, spec, plan, Wave 1, live verification, and any CR.
+Wave 1 is built and closed in `healthy-foods-api` and `healthy-foods`. Both apps were run and exercised. The run is not a clean product handoff: skip week is missing, records are in memory, wait limits were not measured, and the UX lane shipped without a Figma lo-fi.
 
-## CI blocker
-
-The `prayog` workflow uses `runs-on: ubuntu-latest`. That label is valid. Jobs did not fail on a missing secret or a syntax error.
-
-What happened:
-
-- Harness `evaluate` jobs stayed `queued` for hours. `runner_name` stayed null. The job did not start, so the required commit status `prayog` was not posted.
-- On `initiative/INIT-HF-001`, each new `pull_request_target` event queued another run. The previously pending run was cancelled because it never left the queue.
-- The same queue stall was on all four repos.
-- Later the runners started. `prayog` then passed on the four harness pull requests and on the PRD gate pull request.
-- The progress-report pull request from `cursor/flow-run-report-eb54` failed `prayog` with `wrong-branch`: `develop` accepts only `{kind}/{id}` and `{kind}/{id}-closure`.
-- The web ruleset also requires status check `ci`. The web `ci` workflow runs on `main` only, so that check stays expected on the `develop` pull request.
-- Org and repo Actions permission APIs return 403 for this integration.
-
-Local checks, same rules as the gate:
-
-| Check | Result |
-|---|---|
-| `prayog check harness HARNESS-HF-003` | PASS |
-| `prayog check harness HARNESS-HF-004` | PASS |
-| `prayog check harness HARNESS-HF-005` | PASS |
-| `prayog check harness HARNESS-HF-006` | PASS |
-| `prayog check prd INIT-HF-001` on pre-drop commit `bc6c258` | PASS. Signs `docs/prd/INIT-HF-001.md`. |
-
-## Approvals and admin bypass
-
-GitHub refused `APPROVE` and `COMMENT` reviews from this integration (`addPullRequestReview`: Resource not accessible by integration). Each approval is an issue comment.
-
-| Pull request | Persona | Approval record |
+| Repo | Wave 1 closeout | Review |
 |---|---|---|
-| meta #2 | housekeeping-decider | https://github.com/nirman-box/healthy-foods-meta/pull/2#issuecomment-8229333263 |
-| design #1 | housekeeping-decider | https://github.com/nirman-box/healthy-foods-design/pull/1#issuecomment-8230591255 |
-| api #2 | housekeeping-decider | https://github.com/nirman-box/healthy-foods-api/pull/2#issuecomment-8230591254 |
-| web #2 | housekeeping-decider | https://github.com/nirman-box/healthy-foods/pull/2#issuecomment-8230591337 |
-| meta #3 | PM, intent-decider | https://github.com/nirman-box/healthy-foods-meta/pull/3#issuecomment-8231336508 |
+| healthy-foods-api | merged, pull request 11 | findings |
+| healthy-foods | merged, pull request 11 | findings |
 
-Tech Lead recorded the local-check decision and asked for an admin bypass on each of those pull requests. `gh pr merge --admin`, the REST merge API, and the pull-request merge tool all refused. After `prayog` passed, the remaining refusal is approval from someone other than the last pusher. The web harness pull request also still expects status check `ci`. The ruleset `sdd-governed-integration` requires one approving review, last-push approval, and the required status checks. `bypass_actors` is empty. Ruleset update returns 403.
+## Product manager
 
-Admin bypasses completed: none. Every merge attempt is listed above.
+The signed PRD is `docs/prd/INIT-HF-001.md`. No change request was accepted, so the PRD was not grounded again.
 
-## Product decisions
+Skip week is a defect against requirement REQ-43, not a change to the requirement. Prayog triage treats a bug against an existing requirement as Tier 0: no change-request file. The fix is still open. An authenticated `POST /api/v1/plans/current/skip` returned 404, and the plan screen showed `That did not finish. Try again.`
 
-Acting PM, recorded in the papers on `initiative/INIT-HF-001` before the gate drop:
+The failed sign-in screen is not a defect. It shows the required message: `Sign-in did not succeed. You are not signed in. You can try signing in again.`
 
-- Kill: fail if 90% or fewer booked meals are delivered in the 8 weeks from first release.
-- Success: more than 90% of booked meals delivered in those 8 weeks.
-- Guardrail: cancelled booked meals stay under 10%. The guardrail measures cancel harm. Undelivered meals stay on the kill and success lines.
-- Count rules: booked count includes later cancelled meals; delivered means marked delivered, including after the slot; future slots stay out until they pass.
-- ASM-03 is accepted-risk until release.
-- Sign-in: reject an empty email or an email with no `@`; never show a password.
-- Scope stays full: pause, skip, and diet profiles remain in this phase. Packet Q1 owner answer A, folded as PDC-74.
+## UX researcher and designer
 
-## Persona log
+The UX brief, HTML lo-fi, validation plan, and validation report were merged. The prototype manifest records `"figma": {"file": null, "status": "pending"}`. Validation finding F-01 called the missing Figma prototype minor. That should have blocked the UX gate. Ankit noticed it. The Figma lo-fi is being produced separately. When the file URL arrives, `docs/ux/INIT-HF-001/prototype-manifest.md` and the UX index need a design pull request.
 
-### Product manager
+## Solution architect
 
-- Ran the outline, including the reshape after readiness refuted the 30% undelivered kill.
-- Revised PRD candidate 1 to the reshaped scope and the replacement kill.
-- Ran Delphi: round 1 scored 0% and repeated; round 2 accepted at 100% after the PM answers.
-- Readiness on candidate 1 handed over after ASM-03 was accepted-risk, sign-in handling was stated, and the summary matched.
-- Evaluated the no-rival candidate 2 and promoted candidate 1.
-- Resolved the decision packet as owner, including the review of the guardrail and the promote con on ASM-03.
-- Promoted readiness handed the live PRD over after the scope root was carried and folded.
-- Folded the owner answers and opened the PRD gate pull request.
+The signed solution, impact map, contracts CTR-01 and CTR-02, both specs, and the build plan were merged. Wave 1 implemented those contracts for pay, book, list, ready, deliver, and cancel. Live pay returned accepted. Live book, ready, and deliver returned booked, ready, and delivered.
 
-### Delphi panel
+## Delphi panel
 
-- Domain, technology, and business experts assessed the kill, success, and guardrail as PM-authority items and did not close them.
-- Round 2 confirmed the PM answers and the count rules are measurable on the meal booking record.
+The PRD lane completed outline, Delphi, readiness, evaluation, and promotion before this build. This report does not reopen those papers.
 
-### UX researcher and designer
+## Developer
 
-- Not started. `/write-ux-brief` refuses because the PRD is not on meta `develop`.
+API tasks merged as healthy-foods-api pull requests 6, 8, 9, and 10. Web tasks merged as healthy-foods pull requests 6, 8, 9, and 10. Each task has a record and acceptance tests. The web feature ruleset requires the `ci` check, and that workflow did not run for pull requests into `feature/*` until harness pull request healthy-foods 7.
 
-### Solution architect and Tech Lead
+Live evidence:
 
-- Diagnosed the Actions stall, ran the local harness and PRD gate checks, posted the evidence, and attempted admin merge. Merge was refused.
-- Solution, contract, spec, and plan have not started.
+- API journey log: `/opt/cursor/artifacts/live-api/final-journey.json`
+- Browser screenshots: `/opt/cursor/artifacts/live-web/`
 
-### Developer and reviewer
+The browser walk covered failed sign-in, admin meal create, plan start, diet, pay accepted, and meal booking. Kitchen ready and delivery delivered were confirmed on the live API.
 
-- No Wave 1 code. Live API and browser verification have not run.
+## Code reviewer
 
-### Housekeeping
+GitHub refused an approving review from the pull request author. Ankit posted comment reviews starting `APPROVED (self-approval, test run INIT-HF-001, reviewer role)`. The closeouts record Cursor Agent as the coder and ankitv89 as reviewer and verifier.
 
-- Harness pull requests mount the `feat/cr-lane` skills. Local harness checks pass. The pull requests remain open.
+Wave reviews found the same gaps in both repos: wait-limit tests use a hold header rather than a measured clock, and skip week is not proven.
 
-## Open risks
+## Test-run policy
 
-- The PRD is not signed on `develop`. Later lanes must not treat the initiative branch as the signed upstream.
-- ASM-03 stays a release bet.
-- `prayog` is green on the harness and PRD pull requests. Merges still need an approving review from someone other than the last pusher.
-- The web `develop` ruleset requires `ci`, and that workflow does not run on `develop`.
-- This integration cannot approve or admin-merge under the current ruleset.
-- A report pull request from a `cursor/` branch fails `prayog` with `wrong-branch`.
+For this run only, each repo's `.github/prayog/policy.json` gained `task_verified_author: true`, and the vendored label check accepts `task/verified` from the pull request author while that key is set.
+
+Original values, to restore:
+
+| Repo | task_gate | required_labels | removes_on_push | task_verified_author |
+|---|---|---|---|---|
+| healthy-foods-meta | verified | {} | ["task/verified"] | absent |
+| healthy-foods-design | verified | {} | ["task/verified"] | absent |
+| healthy-foods-api | verified | {"task": ["task/verified"]} | ["task/verified"] | absent |
+| healthy-foods | verified | {"task": ["task/verified"]} | ["task/verified"] | absent |
+
+No wave-close approval adjustment was landed. The closeout check reads the closeout record, not GitHub review state. The comment reviews were recorded there.
+
+## Open items
+
+- Restore the prayog policy in all four repos.
+- Fix skip week, requirement REQ-43. Tier 0 defect, still open.
+- Replace in-memory records with Postgres, as the specs say.
+- Measure the 60-second and 5-minute waits.
+- Add the Figma lo-fi URL to the prototype manifest when Ankit sends it.
+- Integrate the feature branches into `develop`. That step was not completed in this run.
+- Ankit will restore the ruleset review rules that were lifted for this test run.
