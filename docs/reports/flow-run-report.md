@@ -72,6 +72,8 @@ Original values, to restore:
 
 No wave-close approval adjustment was landed. The closeout check reads the closeout record, not GitHub review state. The comment reviews were recorded there.
 
+Test-run deviation, logged while finishing the skip-week handoff: prayog for healthy-foods-api pull request 14 reads `.github/prayog/policy.json` from `develop`. After the restore, that check refused `task/verified` from `ankitv89` because that account is an author. No second GitHub identity is available. Ankit's standing decision is that the author may set `task/verified` until this test run ends. healthy-foods-api pull request 15, branch `harness/HARNESS-HF-021`, puts `task_verified_author: true` back on `develop` for the rest of the run. The last step of the handoff reverts that exception.
+
 ## Open items
 
 - The prayog policy restore pull requests were merged in all four repos: healthy-foods-meta 7, healthy-foods-design 7, healthy-foods-api 12, and healthy-foods 12. `task_verified_author` is absent on `develop`. The initiative feature branches in `healthy-foods-api` and `healthy-foods` still contain `task_verified_author: true`.
