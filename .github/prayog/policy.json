@@ -6,6 +6,7 @@
   "repo": "healthy-foods-meta",
   "repo_role": "meta",
   "task_gate": "verified",
+  "task_verified_author": true,
   "wave_signoff": "none",
   "required_labels": {},
   "removes_on_push": [
@@ -51,6 +52,12 @@
       "drops": [
         "docs/outline/{id}.md",
         "docs/prd/{id}/{n}.md",
+        "docs/delphi/{id}.md",
+        "docs/delphi/{id}/questions.md",
+        "docs/delphi/{id}/rounds/{n}/blockers.md",
+        "docs/delphi/{id}/rounds/{n}/expert-{role}-assessment.md",
+        "docs/delphi/{id}/rounds/{n}/discussion.md",
+        "docs/delphi/{id}/rounds/{n}/report.md",
         "docs/readiness/{id}/report.md",
         "docs/readiness/{id}/questions.md",
         "docs/readiness/{id}/decisions.md",
