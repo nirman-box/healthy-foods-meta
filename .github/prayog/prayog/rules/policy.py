@@ -13,7 +13,7 @@ One verdict, `prayog`, from five rules (each a list of what is wrong, each namin
            closeout branch merges into its own item's feature branch, and the head meets its containment rule
            (an integrate head contains the tip of feature/{id}: read through the compare API)
   labels   each label the head's branch kind requires (policy.json required_labels) is on the pull request and
-           was last applied by someone who is not an author of it (authors), unless policy.json sets task_verified_author; a bot counts as a person
+           was last applied by someone who is not an author of it (authors); a bot counts as a person
   papers   no path the pull request's gate drops (policy.json gates.<gate>.drops) exists at the head
   harness  a harness path (.github/, .prayog/) changes only from a harness work branch (`harness/{id}`); a
            standing branch as the head (integration into release) carries changes checked where they came in
@@ -404,7 +404,7 @@ def labels(cfg: dict[str, Any], f: Facts, head: dict[str, str]) -> list[str]:
                        f"(authors: {who})")
         elif not by:
             out.append(f"unattributed-label: no label event names who added {label} — remove it and add it again")
-        elif by in authors(cfg, f) and not cfg.get("task_verified_author"):
+        elif by in authors(cfg, f):
             out.append(f"label-by-author: {label} was added by {by}, an author of this pull request — someone who "
                        f"is not an author (authors: {who}) adds it again")
     return out
