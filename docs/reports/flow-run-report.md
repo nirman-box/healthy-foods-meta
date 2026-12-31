@@ -310,3 +310,61 @@ Before: `/opt/cursor/artifacts/demo-round4/before/`.
 After: `/opt/cursor/artifacts/demo-round4/after/`.
 Wait evidence: `/opt/cursor/artifacts/demo-round4/wait-evidence.json`.
 
+## Round 4b
+
+Round 4b closed the remaining REQ-21 exception and issues #38, #40, and #41. Wave 4 was closed and integrated again, and the test-run `task_verified_author` exception was removed from all four repos.
+
+### Merged pull requests
+
+| Repo | Pull request | What merged |
+|---|---|---|
+| healthy-foods | 43 | task TSK-W4-02 |
+| healthy-foods | 44 | closeout W4 |
+| healthy-foods | 45 | integrate wave 4 |
+| healthy-foods | 46 | harness HARNESS-HF-051 |
+| healthy-foods-api | 34 | harness HARNESS-HF-052 |
+| healthy-foods-design | 21 | harness HARNESS-HF-053 |
+| healthy-foods-meta | 26 | harness HARNESS-HF-054 |
+
+healthy-foods pull request 42 carried the same task commit on a branch name Prayog rejected. It is closed as superseded by pull request 43.
+
+### Issue to pull request
+
+| Issue | Pull request | Evidence |
+|---|---|---|
+| healthy-foods#38 | healthy-foods#43, integrate healthy-foods#45 | Real-clock wait, 300265 ms, then `Payment did not go through. The plan is unpaid. You can try paying again.` |
+| healthy-foods#40 | healthy-foods#43, integrate healthy-foods#45 | Demo `/opt/cursor/artifacts/demo-round4b/demo.mp4` at 1:31. Kitchen queue for `kitchen@example.com` with meal cards. |
+| healthy-foods#41 | healthy-foods#43, integrate healthy-foods#45 | Demo at 1:50. Ready drops stay loaded with `12 Lake Road · PIN 560001`. |
+
+All three issues are closed.
+
+### Requirement coverage
+
+API unit tests: 62 passed. Web unit tests: 87 passed on the integrate branch.
+
+| REQ | Status | Evidence |
+|---|---|---|
+| REQ-01 to REQ-12 | verified | matching API tests `test_tcs_001` through `test_tcs_012`, and the web suites |
+| REQ-13 | verified | real-clock wait, 60220 ms, then `That did not finish. Try again.` |
+| REQ-14 to REQ-19 | verified | matching API tests and web screens |
+| REQ-20 | verified | real-clock wait, 60180 ms |
+| REQ-21 | verified | real-clock wait, 300265 ms, then MSG-06 |
+| REQ-22 to REQ-26 | verified | matching API tests and web screens |
+| REQ-23 | verified | real-clock wait, 60257 ms |
+| REQ-25 | verified | real-clock wait, 60238 ms |
+| REQ-27 | verified | real-clock wait, 60096 ms |
+| REQ-28 to REQ-57 | verified | matching API tests and web screens |
+| REQ-58 | verified | real-clock wait, 60126 ms |
+| REQ-59 | verified | demo and after screenshots at 375px and 1280px |
+
+All 59 requirements are verified. Records are still in process memory. Payment tests use the in-app gateway stub, not a live Razorpay charge.
+
+### Demo
+
+Recording: `/opt/cursor/artifacts/demo-round4b/demo.mp4`.
+Captions: `/opt/cursor/artifacts/demo-round4b/captions.md`.
+
+### Exception
+
+`task_verified_author` is absent from `develop` in `healthy-foods`, `healthy-foods-api`, `healthy-foods-design`, and `healthy-foods-meta`.
+
